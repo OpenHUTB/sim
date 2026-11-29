@@ -1,3 +1,12 @@
+% =====================================================
+% reference_full.bib —— 完整参考文献文件（即拷即用）
+% 用法：将本文件覆盖复制到
+%   D:\git2\sim\urlab\undergraduate\content\reference.bib
+% 内容 = 模板原有 4 条 + 绪论（第 1 章）新增 22 条
+% 模板使用 biblatex + biber，以下条目均兼容。
+% 建议定稿前用 Google Scholar / DBLP 逐条核对卷期页码。
+% =====================================================
+
 @book{knuth1984texbook,
   title={The texbook},
   author={Knuth, Donald Ervin and Bibby, Duane},
@@ -29,4 +38,197 @@
   number={5},
   pages={341-356},
   year={1982},
+}
+
+% ===== 第 1 章（绪论）新增引用文献（22 条）=====
+
+@book{sutton2018reinforcement,
+  title     = {Reinforcement Learning: An Introduction},
+  author    = {Sutton, Richard S. and Barto, Andrew G.},
+  edition   = {2},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2018}
+}
+
+@article{schulman2017proximal,
+  title   = {Proximal policy optimization algorithms},
+  author  = {Schulman, John and Wolski, Filip and Dhariwal, Prafulla and Radford, Alec and Klimov, Oleg},
+  journal = {arXiv preprint arXiv:1707.06347},
+  year    = {2017}
+}
+
+@inproceedings{haarnoja2018soft,
+  title     = {Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor},
+  author    = {Haarnoja, Tuomas and Zhou, Aurick and Abbeel, Pieter and Levine, Sergey},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  pages     = {1861--1870},
+  year      = {2018},
+  publisher = {PMLR}
+}
+
+@inproceedings{fujimoto2018addressing,
+  title     = {Addressing function approximation error in actor-critic methods},
+  author    = {Fujimoto, Scott and van Hoof, Herke and Meger, David},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  pages     = {1587--1596},
+  year      = {2018},
+  publisher = {PMLR}
+}
+
+@article{raffin2021stable,
+  title   = {Stable-Baselines3: Reliable reinforcement learning implementations},
+  author  = {Raffin, Antonin and Hill, Ashley and Gleave, Adam and Kanervisto, Anssi and Ernestus, Maximilian and Dormann, Noah},
+  journal = {Journal of Machine Learning Research},
+  volume  = {22},
+  number  = {268},
+  pages   = {1--8},
+  year    = {2021}
+}
+
+@article{hwangbo2019learning,
+  title   = {Learning agile and dynamic motor skills for legged robots},
+  author  = {Hwangbo, Jemin and Lee, Joonho and Dosovitskiy, Alexey and Bellicoso, Dario and Tsounis, Vassilios and Koltun, Vladlen and Hutter, Marco},
+  journal = {Science Robotics},
+  volume  = {4},
+  number  = {26},
+  pages   = {eaau5872},
+  year    = {2019}
+}
+
+@article{lee2020learning,
+  title   = {Learning quadrupedal locomotion over challenging terrain},
+  author  = {Lee, Joonho and Hwangbo, Jemin and Wellnitz, Lorenz and Koltun, Vladlen and Hutter, Marco},
+  journal = {Science Robotics},
+  volume  = {5},
+  number  = {47},
+  pages   = {eabc5986},
+  year    = {2020}
+}
+
+@inproceedings{rudin2021learning,
+  title     = {Learning to walk in minutes using massively parallel deep reinforcement learning},
+  author    = {Rudin, Nikita and Hoeller, David and Reist, Philipp and Hutter, Marco},
+  booktitle = {Proceedings of the 5th Conference on Robot Learning (CoRL)},
+  pages     = {91--100},
+  year      = {2021},
+  publisher = {PMLR}
+}
+
+@article{peng2018deepmimic,
+  title   = {DeepMimic: Example-guided deep reinforcement learning of physics-based character skills},
+  author  = {Peng, Xue Bin and Abbeel, Pieter and Levine, Sergey and van de Panne, Michiel},
+  journal = {ACM Transactions on Graphics},
+  volume  = {37},
+  number  = {4},
+  pages   = {143:1--143:14},
+  year    = {2018}
+}
+
+@article{peng2021amp,
+  title   = {AMP: Adversarial motion priors for stylized physics-based character control},
+  author  = {Peng, Xue Bin and Ma, Ze and Abbeel, Pieter and Levine, Sergey and Kanazawa, Angjoo},
+  journal = {ACM Transactions on Graphics},
+  volume  = {40},
+  number  = {4},
+  pages   = {1--20},
+  year    = {2021}
+}
+
+@inproceedings{luo2023perpetual,
+  title     = {Perpetual humanoid control for real-time simulated avatars},
+  author    = {Luo, Zhengyi and Cao, Jinkun and Liu, Jiaqing and Peng, Xue Bin},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2023}
+}
+
+@article{radosavovic2024real,
+  title   = {Real-world humanoid locomotion with reinforcement learning},
+  author  = {Radosavovic, Ilija and Xiao, Tete and Zhang, Bike and Darrell, Trevor and Levine, Sergey},
+  journal = {Science Robotics},
+  volume  = {9},
+  number  = {89},
+  year    = {2024}
+}
+
+@inproceedings{margolis2023walk,
+  title     = {Walk these ways: Tuning robot control for generalization with multiplicity of behavior},
+  author    = {Margolis, Gabriel B. and Agrawal, Pulkit},
+  booktitle = {Proceedings of the 6th Conference on Robot Learning (CoRL)},
+  pages     = {1084--1110},
+  year      = {2023},
+  publisher = {PMLR}
+}
+
+@inproceedings{todorov2012mujoco,
+  title     = {MuJoCo: A physics engine for model-based control},
+  author    = {Todorov, Emanuel and Erez, Tom and Tassa, Yuval},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {5026--5033},
+  year      = {2012}
+}
+
+@inproceedings{makoviychuk2021isaac,
+  title     = {Isaac Gym: High performance GPU-based physics simulation for robot learning},
+  author    = {Makoviychuk, Viktor and Wawrzyniak, Lukasz and Guo, Yunrong and Lu, Michelle and Storey, Kier and Macklin, Miles and Hoeller, David and Rudin, Nikita and Allshire, Arthur and Handa, Ankur and State, Gavriel},
+  booktitle = {Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS Datasets and Benchmarks)},
+  year      = {2021}
+}
+
+@inproceedings{shah2018airsim,
+  title     = {AirSim: High-fidelity visual and physical simulation for autonomous vehicles},
+  author    = {Shah, Shital and Dey, Debadeepta and Lovett, Chris and Kapoor, Ashish},
+  booktitle = {Field and Service Robotics},
+  pages     = {621--635},
+  year      = {2018},
+  publisher = {Springer}
+}
+
+@inproceedings{dosovitskiy2017carla,
+  title     = {CARLA: An open urban driving simulator},
+  author    = {Dosovitskiy, Alexey and Ros, German and Codevilla, Felipe and Lopez, Antonio and Koltun, Vladlen},
+  booktitle = {Proceedings of the 1st Annual Conference on Robot Learning (CoRL)},
+  pages     = {1--16},
+  year      = {2017},
+  publisher = {PMLR}
+}
+
+@online{unitree2024g1,
+  title   = {Unitree G1 humanoid robot},
+  author  = {{Unitree Robotics}},
+  year    = {2024},
+  url     = {https://www.unitree.com/g1},
+  urldate = {2026-11-28}
+}
+
+@online{unitree2023rlgym,
+  title   = {unitree\_rl\_gym: reinforcement learning examples for Unitree robots in MuJoCo and Isaac Gym},
+  author  = {{Unitree Robotics}},
+  year    = {2023},
+  url     = {https://github.com/unitreerobotics/unitree_rl_gym},
+  urldate = {2026-11-28}
+}
+
+@online{openhutb2025urlab,
+  title   = {UnrealRoboticsLab (URLab): Unreal Engine 5 plugin integrating the MuJoCo physics engine},
+  author  = {{OpenHUTB}},
+  year    = {2025},
+  url     = {https://github.com/URLab-Sim/UnrealRoboticsLab},
+  urldate = {2026-11-28}
+}
+
+@online{openhutb2025mujocoplugin,
+  title   = {URLab MuJoCo 插件文档},
+  author  = {{OpenHUTB}},
+  year    = {2025},
+  url     = {https://openhutb.github.io/mujoco_plugin/},
+  urldate = {2026-11-28}
+}
+
+@online{menagerie2022,
+  title   = {MuJoCo Menagerie: a collection of high-quality simulation models for MuJoCo},
+  author  = {{Google DeepMind}},
+  year    = {2022},
+  url     = {https://github.com/google-deepmind/mujoco_menagerie},
+  urldate = {2026-11-28}
 }
