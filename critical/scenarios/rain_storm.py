@@ -55,7 +55,7 @@ class RainStormScenario(BaseScenario):
     # ================================================================
     def _control_loop(self):
         for tick in range(int(60 * 20)):
-            if not self._running: break
+            if not self._running or self._route_finished(): break
             fwd = self.ego_vehicle.get_transform().get_forward_vector()
             self.ego_vehicle.set_target_velocity(carla.Vector3D(
                 float(fwd.x * self.ego_speed_ms),
