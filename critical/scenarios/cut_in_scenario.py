@@ -1,5 +1,7 @@
-# 场景5: 车辆强行加塞 — 旁车同行后直接位移切入自车车道
+# 场景5: 车辆加塞：通过油门、刹车和转向跟踪平滑换道路径
+import math
 import carla
+from config.carla_config import FIXED_DELTA_SECONDS
 from scenarios.base_scenario import BaseScenario
 
 
@@ -14,11 +16,14 @@ class CutInScenario(BaseScenario):
             wetness=0.0, sun_azimuth_angle=90.0, sun_altitude_angle=45.0)
         self.ego_speed_ms = 50.0 / 3.6
         self.adv_speed_ms = 55.0 / 3.6
-        self._cut_trigger_step = int(4.0 * 20)      # RL: 4s 后切入
-        self._cut_duration_steps = int(1.5 * 20)     # 1.5s 完成切入
+        self._cut_trigger_step = int(round(4.0 / FIXED_DELTA_SECONDS))      # RL: 4s 后切入
+        self._cut_duration_steps = int(round(1.5 / FIXED_DELTA_SECONDS))     # 名义换道距离 = 初始目标速度 × 1.5s；实际完成由位置判断
         self._cut_triggered = False
         self._cut_start_step = 0
         self._adv_start_y = None
+        self._cut_completed = False
+        self._steer_command = 0.0
+        self._speed_integral = 0.0
 
     def get_env_config(self):
         cfg = super().get_env_config()
@@ -34,7 +39,14 @@ class CutInScenario(BaseScenario):
         self._cut_triggered = False
         self._cut_start_step = 0
         self._adv_start_y = None
+        self._cut_completed = False
+        self._steer_command = 0.0
+        self._speed_integral = 0.0
         self._spawn_adv_side()
+
+    def _lateral(self, loc):
+        return ((loc.x-self._lane_origin.x)*self._lane_right.x
+                +(loc.y-self._lane_origin.y)*self._lane_right.y)
 
     def _spawn_adv_side(self):
         self.world.tick()
@@ -42,6 +54,10 @@ class CutInScenario(BaseScenario):
         ego_loc = ego_tf.location
         fwd = ego_tf.get_forward_vector()
         right = ego_tf.get_right_vector()
+        self._lane_origin = ego_loc
+        self._lane_right = right
+        self._lane_forward = fwd
+        self._lane_yaw = ego_tf.rotation.yaw
 
         bp_lib = self.world.get_blueprint_library()
         adv_bp = bp_lib.find("vehicle.audi.a2") or bp_lib.filter("vehicle.*")[1]
@@ -61,77 +77,82 @@ class CutInScenario(BaseScenario):
             float(fwd.x * self.adv_speed_ms),
             float(fwd.y * self.adv_speed_ms), 0.0))
 
-        self._adv_start_y = adv_loc.y     # 记录右侧车道 y 坐标
-        self._ego_lane_y = ego_loc.y       # 记录自车车道 y 坐标
+        self._adv_start_y = self._lateral(adv_loc)     # 记录右侧车道 y 坐标
+        self._ego_lane_y = 0.0       # 记录自车车道 y 坐标
 
-    # ================================================================
-    # RL 模式回调：渐进位移旁车到自车车道
-    # ================================================================
+    def _forward(self, loc):
+        return ((loc.x-self._lane_origin.x)*self._lane_forward.x
+                +(loc.y-self._lane_origin.y)*self._lane_forward.y)
+
+    def _path_lateral(self, forward):
+        if not self._cut_triggered:
+            return self._adv_start_y
+        t = max(0.0, min(1.0, (forward-self._cut_start_forward)/self._cut_length))
+        # Smooth reference path; this never changes the actor's position directly.
+        blend = 10*t**3 - 15*t**4 + 6*t**5
+        return self._adv_start_y + (self._ego_lane_y-self._adv_start_y)*blend
+
     def step_callback(self, step_count):
-        if self.adv_vehicle is None:
+        if self.adv_vehicle is None or not self.adv_vehicle.is_alive:
             return
-
+        vehicle = self.adv_vehicle
+        tf = vehicle.get_transform()
+        loc = tf.location
+        v = vehicle.get_velocity()
+        speed = math.hypot(v.x, v.y)
+        forward = self._forward(loc)
         if step_count >= self._cut_trigger_step and not self._cut_triggered:
             self._cut_triggered = True
             self._cut_start_step = step_count
-            self._adv_start_y = self.adv_vehicle.get_location().y
-            self._ego_lane_y = self.ego_vehicle.get_location().y
+            self._cut_start_forward = forward
+            self._adv_start_y = self._lateral(loc)
+            # Aim at the original ego lane, not a potentially deviated ego position.
+            self._ego_lane_y = 0.0
+            self._cut_length = max(12.0, self.adv_speed_ms *
+                                   self._cut_duration_steps * FIXED_DELTA_SECONDS)
 
-        if self._cut_triggered:
-            elapsed = step_count - self._cut_start_step
-            if elapsed <= self._cut_duration_steps:
-                # 线性插值：从右车道 y 平滑过渡到自车车道 y
-                t = elapsed / self._cut_duration_steps
-                target_y = self._adv_start_y + (self._ego_lane_y - self._adv_start_y) * t
-                loc = self.adv_vehicle.get_location()
-                loc.y = target_y
-                self.adv_vehicle.set_location(loc)
+        # Pure pursuit of a point ahead on the reference path.
+        lookahead = max(4.0, min(9.0, 0.4*speed))
+        target_forward = forward + lookahead
+        target_lateral = self._path_lateral(target_forward)
+        tx = (self._lane_origin.x + self._lane_forward.x*target_forward
+              + self._lane_right.x*target_lateral)
+        ty = (self._lane_origin.y + self._lane_forward.y*target_forward
+              + self._lane_right.y*target_lateral)
+        vf, vr = tf.get_forward_vector(), tf.get_right_vector()
+        dx, dy = tx-loc.x, ty-loc.y
+        ahead = dx*vf.x + dy*vf.y
+        sideways = dx*vr.x + dy*vr.y
+        # Audi A2 controller calibration: effective wheelbase 2.5 m,
+        # steering normalization 35 degrees. Tune only with trajectory checks.
+        wheel_angle = math.atan2(2.0*2.5*sideways, max(1.0,ahead*ahead+sideways*sideways))
+        desired = max(-0.6, min(0.6, wheel_angle/math.radians(35.0)))
+        limit = 1.5 * FIXED_DELTA_SECONDS
+        self._steer_command += max(-limit, min(limit, desired-self._steer_command))
+        error = self.adv_speed_ms-speed
+        self._speed_integral = max(-2.0, min(3.0, self._speed_integral + error*FIXED_DELTA_SECONDS))
+        throttle = max(0.0, min(1.0, 0.25+0.5*error+0.15*self._speed_integral))
+        brake = 0.0
+        if error < -0.5:
+            throttle = 0.0
+            brake = min(0.4, -0.2*error)
+        vehicle.apply_control(carla.VehicleControl(
+            throttle=throttle, brake=brake, steer=self._steer_command))
+        heading = abs((tf.rotation.yaw-self._lane_yaw+180.0)%360.0-180.0)
+        if (self._cut_triggered and forward >= self._cut_start_forward+self._cut_length
+                and abs(self._lateral(loc)-self._ego_lane_y)<0.25 and heading<3.0):
+            self._cut_completed = True
 
-    # ================================================================
-    # 手动模式
-    # ================================================================
     def _control_loop(self):
-        cut_start = int(4.0 * 20)   # 4s 后切入
-        cut_dur = int(1.5 * 20)
-        ego_braked = False
-        adv_y0 = None
-        ego_y0 = None
-
-        for tick in range(int(60 * 20)):
-            if not self._running:
+        # Use exactly the same adversary controller as training/evaluation.
+        for tick in range(int(60 / FIXED_DELTA_SECONDS)):
+            if not self._running or self._route_finished():
                 break
-
-            if ego_braked:
-                self.ego_vehicle.apply_control(
-                    carla.VehicleControl(throttle=0.0, brake=0.8, steer=0.0))
-            else:
-                self.ego_vehicle.apply_control(
-                    carla.VehicleControl(throttle=0.4, steer=0.0))
-
+            self.ego_vehicle.apply_control(carla.VehicleControl(
+                throttle=0.0 if self._cut_completed else 0.4,
+                brake=0.8 if self._cut_completed else 0.0, steer=0.0))
             self.world.tick()
-
-            # 2s 后旁车开始位移切入自车车道
-            if tick == cut_start and self.adv_vehicle:
-                adv_y0 = self.adv_vehicle.get_location().y
-                ego_y0 = self.ego_vehicle.get_location().y
-
-            if adv_y0 is not None and tick < cut_start + cut_dur:
-                elapsed = tick - cut_start
-                t = elapsed / cut_dur
-                target_y = adv_y0 + (ego_y0 - adv_y0) * t
-                loc = self.adv_vehicle.get_location()
-                loc.y = target_y
-                self.adv_vehicle.set_location(loc)
-                # 同时打方向产生视觉效果
-                self.adv_vehicle.apply_control(
-                    carla.VehicleControl(throttle=0.7, steer=-0.6))
-
-            # 切入完成后回正 + 自车急刹
-            if adv_y0 is not None and tick >= cut_start + cut_dur and not ego_braked:
-                self.adv_vehicle.apply_control(
-                    carla.VehicleControl(throttle=0.4, steer=0.0))
-                ego_braked = True
-
+            self.step_callback(tick+1)
             if tick % 5 == 0:
                 self._record_frame(tick)
             if self.collision_sensor and self.collision_sensor.collided:

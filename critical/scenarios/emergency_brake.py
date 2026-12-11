@@ -23,12 +23,12 @@ class EmergencyBrakeScenario(BaseScenario):
 
     def _spawn_actors(self):
         self._spawn_ego()
-        self._spawn_adv_in_front(10.0, self.adv_speed_ms)  # 间距仅 10m
+        self._spawn_adv_in_front(6.0, self.adv_speed_ms)  # 间距仅 10m
         self.world.tick()
 
     def _spawn_scenario_actors_impl(self):
         self._brake_done = False         # 每 episode 重置
-        self._spawn_adv_in_front(10.0, self.adv_speed_ms)
+        self._spawn_adv_in_front(6.0, self.adv_speed_ms)
 
     def step_callback(self, step_count):
         """RL: 2s 后前车急刹"""
@@ -39,7 +39,7 @@ class EmergencyBrakeScenario(BaseScenario):
     def _control_loop(self):
         brake_tick = int(2.0 * 20); done_brake = False
         for tick in range(int(60 * 20)):
-            if not self._running: break
+            if not self._running or self._route_finished(): break
             if done_brake:
                 self.ego_vehicle.apply_control(carla.VehicleControl(throttle=0.0, brake=0.9, steer=0.0))
             else:
