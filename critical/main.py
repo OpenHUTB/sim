@@ -15,7 +15,7 @@ def menu():
         print("=" * 55)
         print("  [1] 训练模型    [2] 评估模型    [3] 算法对比")
         print("  [4] 手动运行    [5] 导出.xosc   [6] 图表")
-        print("  [7] 运行测试    [0] 退出")
+        print("  [7] 运行测试    [8] 驾驶可视化   [9] 连续动作 GAIL   [0] 退出")
         print("-" * 55)
         c = input("请输入选项: ").strip()
         if c == "0": print("退出"); break
@@ -26,7 +26,86 @@ def menu():
         elif c == "5": _menu_export_xosc()
         elif c == "6": _menu_plot()
         elif c == "7": _menu_test()
+        elif c == "8": _menu_driving_viewer()
+        elif c == "9": _menu_gail()
         else: print("无效选项")
+
+
+
+
+def _menu_gail():
+    from imitation.runner import main as gail_main, GAIL_SCENARIOS
+    try:
+        print("[1]采集专家 [2]训练连续 PPO/GAIL [3]评估并可视化")
+        mode = {"1":"collect","2":"train","3":"evaluate"}[input("选择: ").strip()]
+        for i, name in enumerate(GAIL_SCENARIOS, 1):
+            print(i, name)
+        index = int(input("场景序号: ").strip()) - 1
+        if not 0 <= index < len(GAIL_SCENARIOS):
+            raise ValueError("场景序号超出范围")
+        args = [mode, "--scenario", GAIL_SCENARIOS[index]]
+        if mode == "collect":
+            args += ["--episodes", input("采集回合数（默认3）: ").strip() or "3", "--view"]
+        elif mode == "train":
+            args += ["--data", input("专家数据文件夹: ").strip().strip('"'),
+                     "--iterations", input("训练轮数（默认100）: ").strip() or "100"]
+        else:
+            args += ["--model", input("新GAIL权重路径: ").strip().strip('"'),
+                     "--episodes", input("评估回合数（默认3）: ").strip() or "3", "--view"]
+        gail_main(args)
+    except (ValueError, KeyError, OSError, RuntimeError) as exc:
+        print("GAIL任务未完成:", exc)
+    except KeyboardInterrupt:
+        print("已停止，返回菜单。")
+
+def _menu_driving_viewer():
+    import subprocess
+    from pathlib import Path
+
+    def choose(title, values):
+        print("\n" + title)
+        for i, name in enumerate(values, 1):
+            print("  [%d] %s" % (i, name))
+        index = int(input("请输入序号: ").strip()) - 1
+        if not 0 <= index < len(values):
+            raise ValueError("序号超出范围")
+        return values[index]
+
+    try:
+        mode = choose("控制模式", ["模型权重", "内置自动驾驶"])
+        scenario = choose("场景", list(SCENARIO_REGISTRY))
+        root = Path(__file__).resolve().parent
+        cmd = [sys.executable, str(root / "visualization" / "driving_viewer.py"),
+               "--project", str(root), "--scenario", scenario,
+               "--output", str(root / "results" / "driving_visualization"),
+               "--control-mode", "model" if mode == "模型权重" else "autopilot"]
+        if mode == "模型权重":
+            algo = choose("算法", list(ALGORITHM_REGISTRY))
+            cmd += ["--algo", algo]
+            model = input("权重路径（回车使用该算法、场景的 best 权重）: ").strip().strip('"')
+            if model:
+                cmd += ["--model", str((root / model).resolve())]
+        else:
+            print("自动驾驶不加载权重；默认道路路线不保证与模型相同，轨迹尚非合格专家示范。")
+            port = int(input("专用 Traffic Manager 端口（默认8050，请勿与其他任务共用）: ") or "8050")
+            if not 1 <= port <= 65535:
+                raise ValueError("端口必须为1到65535")
+            cmd += ["--tm-port", str(port)]
+        view = choose("观察视角", ["跟随", "俯视"])
+        cmd += ["--view", "follow" if view == "跟随" else "top"]
+        print("请先启动模拟器，在模拟器窗口观察。Ctrl+C 停止并返回菜单。")
+        process = subprocess.Popen(cmd, cwd=str(root))
+        try:
+            code = process.wait()
+        except KeyboardInterrupt:
+            # Windows console delivers Ctrl+C to the child too; allow its cleanup.
+            code = process.wait()
+        if code:
+            print("可视化退出，返回码 %s；请查看上方错误。" % code)
+    except (ValueError, OSError) as exc:
+        print("无法启动可视化: %s" % exc)
+    except KeyboardInterrupt:
+        print("已取消。")
 
 
 def _menu_train():
@@ -96,6 +175,7 @@ def _menu_export_xosc():
 
 def _menu_plot():
     print("\n  [1]训练曲线 [2]对比图 [3]俯视图 [4]分类对比柱状图")
+    print("  [5] PPO / DQN / BC / GAIL 对比与训练图表")
     c = input("选择: ").strip()
     if c == "1":
         from visualization import plot_reward_curve
@@ -134,6 +214,9 @@ def _menu_plot():
         plot_category_comparison(scores, {a1: a1, a2: a2},
                                  save_path="results/plots/category_comparison.png")
         print("图表已保存: results/plots/category_comparison.png")
+    elif c == "5":
+        from visualization.plot_gail import menu as gail_plot_menu
+        gail_plot_menu()
 
 
 def _menu_test():
