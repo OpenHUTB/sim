@@ -71,7 +71,7 @@ README.md
 | [pedestrian](https://github.com/OpenHUTB/sim/tree/master/pedestrian)     |  [**基于虚幻引擎的行人强化学习控制和导航系统**](https://github.com/donghaiwang/sim/actions/workflows/pedestrian.yml)  |
 | [recognition](https://github.com/OpenHUTB/sim/tree/master/recognition)     |  [基于神经解剖对齐的类脑视觉目标识别模型](https://github.com/donghaiwang/sim/actions/workflows/recognition.yml)  |
 | [kinesis](https://github.com/OpenHUTB/sim/tree/master/kinesis)     |  [基于运动模仿的生物合理肌肉骨骼运动控制算法研究](https://github.com/donghaiwang/sim/actions/workflows/kinesis.yml)  |
-| [hci](https://github.com/OpenHUTB/sim/tree/master/hci)     |  基于肌肉驱动的生物力学人机交互系统  |
+| [hci](https://github.com/OpenHUTB/sim/tree/master/hci)     |  [基于肌肉驱动的生物力学人机交互系统](https://github.com/donghaiwang/sim/actions/workflows/hci.yml)  |
 | [high](https://github.com/OpenHUTB/sim/tree/master/high)     |  [基于肌肉骨骼模型的高维过驱动系统控制算法研究](https://github.com/OpenHUTB/sim/actions/workflows/high.yml)  |
 | [eye](https://github.com/OpenHUTB/sim/tree/master/eye)     |  基于 OpenSim 的肌肉骨骼头眼协同控制算法研究  |
 | [bias](https://github.com/OpenHUTB/sim/tree/master/bias)     |  基于波动力学的神经网络类别偏置预测模型研究  |
