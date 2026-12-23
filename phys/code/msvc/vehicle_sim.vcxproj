@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8A7E3D2C-4B1F-4C6A-9E3B-5D2F1A7C4B90}</ProjectGuid>
+    <RootNamespace>vehicle_sim</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <!-- PhysX SDK 根目录（其下含 PhysX_3.4\ 与 PxShared\）；可用 msbuild /p:PhysXSdkDir=... 覆盖 -->
+    <PhysXSdkDir Condition="'$(PhysXSdkDir)' == ''">E:\PhysX_3.4</PhysXSdkDir>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <!-- 本机为 VS18 (MSVC 14.52)；标准 VS2022 机器改成 v143 或用 /p:PlatformToolset=v143 -->
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)..\out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\obj\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>vehicle_sim</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerEnvironment>PATH=$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64;$(PhysXSdkDir)\PxShared\Bin\vc15win64;%PATH%</LocalDebuggerEnvironment>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(PhysXSdkDir)\PhysX_3.4\Include;$(PhysXSdkDir)\PxShared\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalLibraryDirectories>$(PhysXSdkDir)\PhysX_3.4\Lib\vc15win64;$(PhysXSdkDir)\PxShared\Lib\vc15win64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>PhysX3CHECKED_x64.lib;PhysX3CommonCHECKED_x64.lib;PhysX3ExtensionsCHECKED.lib;PhysX3VehicleCHECKED.lib;PhysX3CharacterKinematicCHECKED_x64.lib;PhysX3CookingCHECKED_x64.lib;LowLevelCHECKED.lib;LowLevelAABBCHECKED.lib;LowLevelDynamicsCHECKED.lib;LowLevelParticlesCHECKED.lib;LowLevelClothCHECKED.lib;SceneQueryCHECKED.lib;SimulationControllerCHECKED.lib;PxFoundationCHECKED_x64.lib;PxPvdSDKCHECKED_x64.lib;PxTaskCHECKED_x64.lib;PsFastXmlCHECKED_x64.lib;opengl32.lib;gdi32.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /Y "$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64\PhysX3CHECKED_x64.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64\PhysX3CommonCHECKED_x64.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64\PhysX3CharacterKinematicCHECKED_x64.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64\PhysX3CookingCHECKED_x64.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PhysX_3.4\Bin\vc15win64\nvToolsExt64_1.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PxShared\Bin\vc15win64\PxFoundationCHECKED_x64.dll" "$(OutDir)" &gt;nul
+copy /Y "$(PhysXSdkDir)\PxShared\Bin\vc15win64\PxPvdSDKCHECKED_x64.dll" "$(OutDir)" &gt;nul</Command>
+      <Message>拷贝 PhysX 运行时 DLL 到输出目录</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="..\src\main.cpp" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
