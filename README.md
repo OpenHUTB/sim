@@ -61,7 +61,7 @@ README.md
 | [vsc](https://github.com/OpenHUTB/sim/tree/master/vsc)     |  [面向空地一体仿真的交互式开发验证插件系统](https://github.com/donghaiwang/sim/actions/workflows/vsc.yml)（面向人车模拟器的快速开发验证插件系统）  |
 | [swarm](https://github.com/OpenHUTB/sim/tree/master/swarm)     |  [**基于 AirSim 的无人机集群仿真软件性能优化**](https://github.com/donghaiwang/sim/actions/workflows/swarm.yml)  |
 | [co](https://github.com/OpenHUTB/sim/tree/master/co)     |  [基于高保真模拟器的移动车辆和飞行器的协同控制](https://github.com/donghaiwang/sim/actions/workflows/co.yml)  |
-| [landing](https://github.com/OpenHUTB/sim/tree/master/landing)     |  基于人机交互强化的固定翼飞行器着陆控制系统  |
+| [landing](https://github.com/OpenHUTB/sim/tree/master/landing)     |  [基于人机交互强化的固定翼飞行器着陆控制系统](https://github.com/donghaiwang/sim/actions/workflows/landing.yml)  |
 | [aerial](https://github.com/OpenHUTB/sim/tree/master/aerial)     |  [基于 OpenHUTB 无人机载体的航拍图像目标检测与定位系统](https://github.com/OpenHUTB/sim/actions/workflows/aerial.yml)  |
 | [enhance](https://github.com/OpenHUTB/sim/tree/master/enhance)     |  [基于水下机器人场景的视觉图像增强与目标识别方法研究](https://github.com/OpenHUTB/sim/actions/workflows/enhance.yml)  |
 | [comm](https://github.com/OpenHUTB/sim/tree/master/comm)     |  [基于水下工作环境的传感器与通信链路仿真系统](https://github.com/OpenHUTB/sim/actions/workflows/comm.yml)  |
