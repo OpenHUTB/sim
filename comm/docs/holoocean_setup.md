@@ -100,7 +100,7 @@ D:\holoocean\venv312\Scripts\python.exe comm\code\holoocean\sensors_demo.py
 | 场景启动耗时 | 首次约 15 s（含 DX12 着色器编译），之后更快 |
 | 渲染后端 | `Holodeck (64-bit Development PCD3D_SM6)` |
 | 传感器 | Pose (4,4) / Velocity (3,) / IMU (4,3) / DVL (7,) / Depth (1,) 全部正常 |
-| 150 帧采集 | 深度由 −4.28 m 变到 −5.75 m，位姿矩阵正常输出 |
+| 150 帧采集 | 深度在 −4.67 ~ −5.59 m 之间变化，位姿矩阵正常输出 |
 | 配套示例 | `comm/code/holoocean/sensors_demo.py`，输出见 `sensors_demo.png` |
 
 ## 五、常见问题
