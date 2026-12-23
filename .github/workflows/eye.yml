@@ -1,18 +1,18 @@
 name: eye latex CI/CD
 
 on: 
-  push:
-    branches:
-      - master
-    paths:
-      - 'eye/undergraduate/**'          # 只有 eye/undergraduate 目录下的文件被修改时才会触发
-      - '.github/workflows/eye.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
-  pull_request:
-    branches:
-      - master
-    paths:
-      - 'eye/undergraduate/**'
-      - '.github/workflows/eye.yml'
+  #push:
+  #  branches:
+  #    - master
+  #  paths:
+  #    - 'eye/undergraduate/**'          # 只有 eye/undergraduate 目录下的文件被修改时才会触发
+  #    - '.github/workflows/eye.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
+  #pull_request:
+  #  branches:
+  #    - master
+  #  paths:
+  #    - 'eye/undergraduate/**'
+  #    - '.github/workflows/eye.yml'
   # 支持在 Actions 页面手动点击 Run workflow 触发（调试用）
   workflow_dispatch:
 
