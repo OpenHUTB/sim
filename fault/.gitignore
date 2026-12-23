@@ -1,0 +1,16 @@
+# 本地 IDE 配置，不提交
+.vscode/
+.idea/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地运行输出与中间文件
+data/output/
+*.log
+
+# 实测截图不入库，PR 描述中附图展示
+code/simulator/*.png
