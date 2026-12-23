@@ -43,6 +43,33 @@ README.md
 11. 界面统一用pygame进行显示和交互，起始程序参考[手动控制示例](https://github.com/OpenHUTB/carla_doc/blob/master/src/examples/manual_control.py) 。
 
 
+## 论文列表
+
+| 模块  | 标题 |
+|-------|--------|
+| [chrono](https://github.com/OpenHUTB/sim/tree/master/chrono)     |  **基于虚幻引擎的多体物理的车辆仿真模型**  |
+| [data](https://github.com/OpenHUTB/sim/tree/master/data/undergraduate)     |  基于数字孪生的自动驾驶视觉感知算法训练数据收集和评测系统  |
+| [sim](https://github.com/OpenHUTB/sim/tree/master/sim)     |  基于数字孪生的自动驾驶视觉感知算法训练数据收集和评测系统  |
+| [rl](https://github.com/OpenHUTB/sim/tree/master/rl)     |  基于数字孪生的自动驾驶强化学习仿真系统  |
+| [critical](https://github.com/OpenHUTB/sim/tree/master/critical)     |  **基于模拟器的极端驾驶仿真场景的生成算法研究**（智能驾驶危险仿真场景的生成和优化算法）  |
+| [scene](https://github.com/OpenHUTB/sim/tree/master/scene)     |  基于预训练大模型的高保真三维智能驾驶场景生成系统  |
+| [sot](https://github.com/OpenHUTB/sim/tree/master/sot)     |  面向自动驾驶的视觉目标跟踪和意图分析算法  |
+| [mot](https://github.com/OpenHUTB/sim/tree/master/mot)     |  面向智慧交通场景的多目标跟踪算法和评测  |
+| [mcp](https://github.com/OpenHUTB/sim/tree/master/mcp)     |  基于Fast MCP的人车仿真器交互控制系统  |
+| [vsc](https://github.com/OpenHUTB/sim/tree/master/vsc)     |  面向人车模拟器的快速开发验证插件系统  |
+| [swarm](https://github.com/OpenHUTB/sim/tree/master/swarm)     |  **基于 AirSim 的无人机集群仿真软件性能优化**  |
+| [co](https://github.com/OpenHUTB/sim/tree/master/co)     |  基于高保真模拟器的移动车辆和飞行器的协同控制  |
+| [co](https://github.com/OpenHUTB/sim/tree/master/landing)     |  基于人机交互强化的固定翼飞行器着陆控制系统  |
+| [pedestrian](https://github.com/OpenHUTB/sim/tree/master/pedestrian)     |  **基于虚幻引擎的行人强化学习控制和导航系统**  |
+| [recognition](https://github.com/OpenHUTB/sim/tree/master/recognition)     |  基于神经解剖对齐的类脑视觉目标识别模型  |
+| [kinesis](https://github.com/OpenHUTB/sim/tree/master/kinesis)     |  基于运动模仿的生物合理肌肉骨骼运动控制算法研究  |
+| [hci](https://github.com/OpenHUTB/sim/tree/master/hci)     |  基于肌肉驱动的生物力学人机交互系统  |
+| [hci](https://github.com/OpenHUTB/sim/tree/master/tactile)     |  **基于 Mujoco 的可变形物体实时触摸建模和仿真系统**  |
+
+
+
+
+
 ## 参考链接
 
 - [中文文档](https://openhutb.github.io/carla_doc/)
