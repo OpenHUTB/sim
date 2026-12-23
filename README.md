@@ -69,7 +69,7 @@ README.md
 | [job](https://github.com/OpenHUTB/sim/tree/master/job)     |  [基于 Mujoco 的水下作业交互仿真系统](https://github.com/OpenHUTB/sim/actions/workflows/job.yml)  |
 | [urlab](https://github.com/OpenHUTB/sim/tree/master/urlab)     |  [基于 URLab 的人形机器人强化学习控制系统](https://github.com/OpenHUTB/sim/actions/workflows/urlab.yml)  |
 | [pedestrian](https://github.com/OpenHUTB/sim/tree/master/pedestrian)     |  [**基于虚幻引擎的行人强化学习控制和导航系统**](https://github.com/donghaiwang/sim/actions/workflows/pedestrian.yml)  |
-| [recognition](https://github.com/OpenHUTB/sim/tree/master/recognition)     |  基于神经解剖对齐的类脑视觉目标识别模型  |
+| [recognition](https://github.com/OpenHUTB/sim/tree/master/recognition)     |  [基于神经解剖对齐的类脑视觉目标识别模型](https://github.com/donghaiwang/sim/actions/workflows/recognition.yml)  |
 | [kinesis](https://github.com/OpenHUTB/sim/tree/master/kinesis)     |  基于运动模仿的生物合理肌肉骨骼运动控制算法研究  |
 | [hci](https://github.com/OpenHUTB/sim/tree/master/hci)     |  基于肌肉驱动的生物力学人机交互系统  |
 | [high](https://github.com/OpenHUTB/sim/tree/master/high)     |  [基于肌肉骨骼模型的高维过驱动系统控制算法研究](https://github.com/OpenHUTB/sim/actions/workflows/high.yml)  |
