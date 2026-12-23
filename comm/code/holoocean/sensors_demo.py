@@ -22,6 +22,22 @@ import matplotlib
 
 matplotlib.use("Agg")  # 只存图，不弹窗
 import matplotlib.pyplot as plt
+from matplotlib import font_manager, rcParams
+
+# 中文字体：按平台优先级挑一个已安装的，避免图中中文变成方框
+_CJK_CANDIDATES = [
+    "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    "WenQuanYi Zen Hei", "PingFang SC", "Heiti SC",
+]
+_available = {f.name for f in font_manager.fontManager.ttflist}
+_picked = [name for name in _CJK_CANDIDATES if name in _available]
+if _picked:
+    rcParams["font.sans-serif"] = _picked + ["DejaVu Sans"]
+else:
+    # 无中文字体时退回英文标题，宁可少字也不要乱码
+    print("[提示] 未找到中文字体，图中标题改用英文")
+    rcParams["font.sans-serif"] = ["DejaVu Sans"]
+rcParams["axes.unicode_minus"] = False  # 负号正常显示
 
 import holoocean
 
