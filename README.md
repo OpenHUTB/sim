@@ -54,7 +54,7 @@ README.md
 | [rl](https://github.com/OpenHUTB/sim/tree/master/rl)     |  [基于数字孪生的自动驾驶强化学习仿真系统](https://github.com/donghaiwang/sim/actions/workflows/rl.yml)  |
 | [mono](https://github.com/OpenHUTB/sim/tree/master/mono)     |  [基于 OpenHUTB 仿真平台的车载单目视觉测距与目标定位方法研究](https://github.com/OpenHUTB/sim/actions/workflows/mono.yml)  |
 | [critical](https://github.com/OpenHUTB/sim/tree/master/critical)     |  [**基于模拟器的极端驾驶仿真场景的生成算法研究**](https://github.com/donghaiwang/sim/actions/workflows/critical.yml)（智能驾驶危险仿真场景的生成和优化算法）  |
-| [scene](https://github.com/OpenHUTB/sim/tree/master/scene)     |  基于预训练大模型的高保真三维智能驾驶场景生成系统  |
+| [scene](https://github.com/OpenHUTB/sim/tree/master/scene)     |  [基于预训练大模型的高保真三维智能驾驶场景生成系统](https://github.com/donghaiwang/sim/actions/workflows/scene.yml)  |
 | [sot](https://github.com/OpenHUTB/sim/tree/master/sot)     |  面向自动驾驶的视觉目标跟踪和意图分析算法  |
 | [mot](https://github.com/OpenHUTB/sim/tree/master/mot)     |  面向智慧交通场景的多目标跟踪算法和评测  |
 | [mcp](https://github.com/OpenHUTB/sim/tree/master/mcp)     |  [基于 MCP 的机器人载具交互仿真控制系统](https://github.com/OpenHUTB/sim/actions/workflows/mcp.yml)（基于Fast MCP的人车仿真器交互控制系统）  |
