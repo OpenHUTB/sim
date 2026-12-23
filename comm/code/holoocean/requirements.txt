@@ -1,0 +1,7 @@
+# HoloOcean 仿真环境依赖（Python 3.12 验证通过）
+# 客户端本体不在 PyPI，需从私有仓库安装，见 ../../docs/holoocean_setup.md
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pywin32>=306; platform_system == "Windows"
+posix_ipc>=1.0.0; platform_system == "Linux"
