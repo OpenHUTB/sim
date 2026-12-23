@@ -1,0 +1,13 @@
+# 运行环境：Python 3.10（HUTB 本地 wheel 为 cp310，版本不匹配装不上）
+#
+# 注意：carla / airsim 客户端由 HUTB 一键包内的本地 wheel 安装，
+#       禁止 `pip install carla`（会覆盖 HUTB 同名模块）：
+#   <SIM_HUTB_ROOT>\PythonAPI\carla\dist\hutb-2.10.1-cp310-cp310-win_amd64.whl
+#
+# fastmcp / mcp / airsim 的传递依赖（pydantic、numpy、uvicorn 等）由 pip 自动解析。
+
+fastmcp>=4.0
+mcp>=2.0
+airsim>=1.8.1
+pytest>=8.0
+pytest-asyncio>=0.23

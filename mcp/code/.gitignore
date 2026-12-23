@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.log
+.venv/
+
+# 本机路径配置（解释器位置随机器不同），不入库
+.vscode/settings.json
