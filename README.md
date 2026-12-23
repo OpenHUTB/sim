@@ -47,7 +47,7 @@ README.md
 
 | 模块  | [标题](https://github.com/OpenHUTB/sim/actions/workflows/CICID.yml)（进入最新的“{模块名} latex CI/CD”页面后点击右下角下载按钮，即可下载 PDF） |
 |-------|--------|
-| [chrono](https://github.com/OpenHUTB/sim/tree/master/chrono)     |  **基于虚幻引擎的多体物理的车辆仿真模型**  |
+| [chrono](https://github.com/OpenHUTB/sim/tree/master/chrono)     |  [**基于虚幻引擎的多体物理的车辆仿真模型**](https://github.com/donghaiwang/sim/actions/workflows/chrono.yml)  |
 | [phys](https://github.com/OpenHUTB/sim/tree/master/data/phys)     |  [基于 PhysX 5 物理引擎的高保真车辆仿真系统](https://github.com/OpenHUTB/sim/actions/workflows/phys.yml)  |
 | [data](https://github.com/OpenHUTB/sim/tree/master/data/undergraduate)     |  基于数字孪生的自动驾驶视觉感知算法训练数据收集和评测系统  |
 | [sim](https://github.com/OpenHUTB/sim/tree/master/sim)     |  基于虚拟仿真引擎的深度学习训练和评测系统  |
