@@ -58,7 +58,7 @@ README.md
 | [sot](https://github.com/OpenHUTB/sim/tree/master/sot)     |  [面向自动驾驶的视觉目标跟踪和意图分析算法](https://github.com/donghaiwang/sim/actions/workflows/sot.yml)  |
 | [mot](https://github.com/OpenHUTB/sim/tree/master/mot)     |  [面向智慧交通场景的多目标跟踪算法和评测](https://github.com/donghaiwang/sim/actions/workflows/mot.yml)  |
 | [mcp](https://github.com/OpenHUTB/sim/tree/master/mcp)     |  [基于 MCP 的机器人载具交互仿真控制系统](https://github.com/OpenHUTB/sim/actions/workflows/mcp.yml)（基于Fast MCP的人车仿真器交互控制系统）  |
-| [vsc](https://github.com/OpenHUTB/sim/tree/master/vsc)     |  面向空地一体仿真的交互式开发验证插件系统（面向人车模拟器的快速开发验证插件系统）  |
+| [vsc](https://github.com/OpenHUTB/sim/tree/master/vsc)     |  [面向空地一体仿真的交互式开发验证插件系统](https://github.com/donghaiwang/sim/actions/workflows/vsc.yml)（面向人车模拟器的快速开发验证插件系统）  |
 | [swarm](https://github.com/OpenHUTB/sim/tree/master/swarm)     |  **基于 AirSim 的无人机集群仿真软件性能优化**  |
 | [co](https://github.com/OpenHUTB/sim/tree/master/co)     |  基于高保真模拟器的移动车辆和飞行器的协同控制  |
 | [landing](https://github.com/OpenHUTB/sim/tree/master/landing)     |  基于人机交互强化的固定翼飞行器着陆控制系统  |
