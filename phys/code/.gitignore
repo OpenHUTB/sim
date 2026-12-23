@@ -1,0 +1,30 @@
+# 构建产物
+out/
+build/
+x64/
+obj/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.tlog
+*.lastbuildstate
+*.lib
+*.dll
+*.map
+
+# 第三方引擎源码：由 scripts/fetch_physx.ps1 自动拉取，不入库
+third_party/PhysX*/
+third_party/PxShared/
+third_party/Externals/
+third_party/*.zip
+
+# VS / IDE 缓存
+.vs/
+*.vcxproj.user
+*.suo
+
+# 其它
+*.log
+Thumbs.db
