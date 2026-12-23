@@ -50,7 +50,7 @@ README.md
 | [chrono](https://github.com/OpenHUTB/sim/tree/master/chrono)     |  **基于虚幻引擎的多体物理的车辆仿真模型**  |
 | [phys](https://github.com/OpenHUTB/sim/tree/master/data/phys)     |  [基于 PhysX 5 物理引擎的高保真车辆仿真系统](https://github.com/OpenHUTB/sim/actions/workflows/phys.yml)  |
 | [data](https://github.com/OpenHUTB/sim/tree/master/data/undergraduate)     |  基于数字孪生的自动驾驶视觉感知算法训练数据收集和评测系统  |
-| [sim](https://github.com/OpenHUTB/sim/tree/master/sim)     |  基于数字孪生的自动驾驶视觉感知算法训练数据收集和评测系统  |
+| [sim](https://github.com/OpenHUTB/sim/tree/master/sim)     |  基于虚拟仿真引擎的深度学习训练和评测系统  |
 | [rl](https://github.com/OpenHUTB/sim/tree/master/rl)     |  基于数字孪生的自动驾驶强化学习仿真系统  |
 | [mono](https://github.com/OpenHUTB/sim/tree/master/mono)     |  [基于 OpenHUTB 仿真平台的车载单目视觉测距与目标定位方法研究](https://github.com/OpenHUTB/sim/actions/workflows/mono.yml)  |
 | [critical](https://github.com/OpenHUTB/sim/tree/master/critical)     |  **基于模拟器的极端驾驶仿真场景的生成算法研究**（智能驾驶危险仿真场景的生成和优化算法）  |
