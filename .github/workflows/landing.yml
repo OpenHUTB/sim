@@ -1,18 +1,18 @@
 name: landing latex CI/CD
 
 on: 
-  push:
-    branches:
-      - master
-    paths:
-      - 'landing/undergraduate/**'          # 只有 landing/undergraduate 目录下的文件被修改时才会触发
-      - '.github/workflows/landing.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
-  pull_request:
-    branches:
-      - master
-    paths:
-      - 'landing/undergraduate/**'
-      - '.github/workflows/landing.yml'
+  #push:
+  #  branches:
+  #    - master
+  #  paths:
+  #    - 'landing/undergraduate/**'          # 只有 landing/undergraduate 目录下的文件被修改时才会触发
+  #    - '.github/workflows/landing.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
+  #pull_request:
+  #  branches:
+  #    - master
+  #  paths:
+  #    - 'landing/undergraduate/**'
+  #    - '.github/workflows/landing.yml'
   # 支持在 Actions 页面手动点击 Run workflow 触发（调试用）
   workflow_dispatch:
 
