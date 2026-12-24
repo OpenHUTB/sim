@@ -200,8 +200,8 @@
 
 % 参考文献格式 GB/T7714-2015
 % 来自https://github.com/hushidong/biblatex-gb7714-2015
-% 使用 thebibliography 手工编号参考文献，不调用 biber。
-% \RequirePackage[backend=biber,gbpub=false, style=gb7714-2015]{biblatex}
+% 使用 biblatex + biber 管理 reference.bib，正文以 \cite{} 交叉引用。
+\RequirePackage[backend=biber,gbpub=false, style=gb7714-2015]{biblatex}
 
 \AtEndOfClass{
 % 根据模板类型加载不同配置
