@@ -78,16 +78,18 @@ CarlaAir 发行版目录内还提供：
 - conda 环境 `carlaAir` 创建成功，Python 3.10；
 - 依赖导入检查通过：carla、airsim、pygame、numpy、cv2、PIL；
 - 模拟器启动后，CARLA 端口 2000、AirSim 端口 41451 均监听；
-- Python 客户端成功连接 CARLA（地图 Town10HD）与 AirSim，可读取无人机状态。
+- Python 客户端成功连接 CARLA（地图 Town10HD）与 AirSim，可读取无人机状态；
+- 最近一次自检：**10 PASS / 0 FAIL / 0 WARN**，完整输出见 `env_setup/env_check_result.txt`。
 
 ## 5. 目录说明
 
 ```
 vsc/
 ├── env_setup/
-│   └── check_env.py      # 环境自检脚本
+│   ├── check_env.py          # 环境自检脚本
+│   └── env_check_result.txt  # 最近一次自检输出（10 PASS）
 ├── docs/
-│   └── env_setup.md      # 本记录
+│   └── env_setup.md          # 本记录
 ├── requirements.txt      # Python 依赖清单
 ├── src/                  # 插件源代码（后续补充）
 ├── test/                 # 测试用例与测试说明
