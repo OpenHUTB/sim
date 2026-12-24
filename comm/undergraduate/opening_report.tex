@@ -50,13 +50,15 @@
 \noindent
 \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.9cm}|p{3.6cm}|>{\centering\arraybackslash}p{1.9cm}|X|}
 \hline
-姓\hfill 名 & 钱泓任 & 学\hfill 号 & \\ \hline
+姓\hfill 名 & \multicolumn{1}{>{\centering\arraybackslash}p{3.6cm}|}{钱泓任} & 学\hfill 号 & \\ \hline
 学\hfill 院 & 人工智能与先进计算学院 & 专业班级 & 机器人 2301 \\ \hline
 题\hfill 目 & \multicolumn{3}{l|}{基于水下工作环境的传感器与通信链路仿真系统} \\ \hline
 研究方向 & \multicolumn{3}{l|}{水下机器人仿真、水下传感器建模与通信链路仿真} \\ \hline
 \end{tabularx}
 
 % ================= 正文各栏 =================
+\nointerlineskip
+\vspace{-\baselineskip}
 \noindent
 \begin{longtable}{|>{\centering\arraybackslash}p{\labelw}|p{\contentw}|}
 \hline
@@ -66,7 +68,7 @@
 \hline
 \endfoot
 
-\hline
+% 顶线由表头 \endhead 的 \hline 负责，这里不再重复画线，避免与上一张表接缝处出现双线
 \vlabel{选\\题\\价\\值} &
 \textbf{（1） 选题的背景与意义}
 
