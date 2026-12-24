@@ -27,8 +27,8 @@
       取每段最后 4 s 的平均 |误差| 作为稳态误差，判据 ≤ 0.05 m。
 
 运行：
-    python depth_demo.py            只保存文件，不打开
-    python depth_demo.py --show     跑完自动打开生成的图片（Windows）
+    python depth_demo.py              跑完弹出图片窗口，关闭窗口即退出
+    python depth_demo.py --no-show    只保存文件不弹窗（服务器/批量跑、跑测试时用）
 输出（写到本文件所在目录）：
     depth_log.csv     逐点记录 t / setpoint / depth / error / vz / thrust
     depth_result.png  深度跟踪曲线 + 垂向推力曲线
@@ -98,7 +98,7 @@ def cascade_thrust(error, vz, mass, net_buoyancy):
     return max(-MAX_THRUST, min(MAX_THRUST, u))
 
 
-def run():
+def run(show=False):
     import mujoco
     import numpy as np
 
@@ -162,19 +162,17 @@ def run():
     print("[rov] 最差稳态误差 {:.3f} m（阈值 {:.3f} m）".format(worst, PASS_THRESHOLD))
     print("[rov] 结论：{}".format("PASS（三段定深均收敛）" if ok else "FAIL"))
 
-    write_outputs(rows, worst)
+    write_outputs(rows, worst, show)
     return 0 if ok else 1
 
 
-def write_outputs(rows, worst):
+def write_outputs(rows, worst, show=False):
     csv_path = os.path.join(HERE, "depth_log.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
-    import matplotlib
-    matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     t = [r["t"] for r in rows]
@@ -194,18 +192,33 @@ def write_outputs(rows, worst):
 
     png_path = os.path.join(HERE, "depth_result.png")
     fig.savefig(png_path, dpi=110)
-    plt.close(fig)
 
     print("[rov] 已写入 {} 与 {}".format(os.path.basename(csv_path), os.path.basename(png_path)))
     print("[rov] 图片路径：{}".format(png_path))
 
-    # 加 --show 参数时，跑完自动用系统看图工具打开（仅 Windows 生效）
-    if "--show" in sys.argv and sys.platform == "win32":
+    if show:
+        print("[rov] 已弹出图片窗口，关闭窗口即结束程序")
         try:
-            os.startfile(png_path)
-        except OSError as exc:
-            print("[rov] 无法自动打开图片：{}".format(exc))
+            plt.show()          # 阻塞到窗口被关闭
+        except Exception as exc:
+            print("[rov] 无法显示窗口，请直接打开上面的图片路径：{}".format(exc))
+
+    plt.close(fig)
+
+
+def setup_backend(show):
+    """选择绘图后端：显示用 TkAgg，不显示用 Agg（测试与服务器环境）。"""
+    import matplotlib
+    if show:
+        try:
+            matplotlib.use("TkAgg")
+            return True
+        except Exception:
+            pass
+    matplotlib.use("Agg")
+    return False
 
 
 if __name__ == "__main__":
-    sys.exit(run())
+    show = setup_backend("--no-show" not in sys.argv)
+    sys.exit(run(show=show))
