@@ -35,7 +35,9 @@
 \setlength{\contentw}{\textwidth-\labelw-4\tabcolsep-3\arrayrulewidth}
 
 % 竖排栏目名（与模板一致：选 题 价 值 等竖排）
-\newcommand{\vlabel}[1]{\shortstack{#1}}
+% 用 [t] 对齐的 tabular 代替 \shortstack：\shortstack 的基线在最后一行，会把同一行
+% 右侧正文的基线也压到最后一行，导致“选题价值/文献综述”开头凭空多出 3 行空白。
+\newcommand{\vlabel}[1]{\begin{tabular}[t]{@{}c@{}}#1\end{tabular}}
 \newcommand{\cbox}[1]{\centering\arraybackslash #1}
 
 \begin{document}
@@ -48,9 +50,9 @@
 
 % ================= 基本信息栏 =================
 \noindent
-\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.9cm}|p{3.6cm}|>{\centering\arraybackslash}p{1.9cm}|X|}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.9cm}|p{4.4cm}|>{\centering\arraybackslash}p{1.9cm}|X|}
 \hline
-姓\hfill 名 & \multicolumn{1}{>{\centering\arraybackslash}p{3.6cm}|}{钱泓任} & 学\hfill 号 & \\ \hline
+姓\hfill 名 & \multicolumn{1}{>{\centering\arraybackslash}p{4.4cm}|}{钱泓任} & 学\hfill 号 & 2309040011 \\ \hline
 学\hfill 院 & 人工智能与先进计算学院 & 专业班级 & 机器人 2301 \\ \hline
 题\hfill 目 & \multicolumn{3}{l|}{基于水下工作环境的传感器与通信链路仿真系统} \\ \hline
 研究方向 & \multicolumn{3}{l|}{水下机器人仿真、水下传感器建模与通信链路仿真} \\ \hline
