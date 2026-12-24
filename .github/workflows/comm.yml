@@ -56,20 +56,24 @@ jobs:
             update-ms-fonts
             fc-cache -f
 
-      # 产物自检：两个 PDF 必须存在且页数正常，否则视为失败
+      # 产物自检：两个 PDF 必须存在、大小正常且是合法 PDF 头，否则视为失败
       - name: Check generated PDFs
         working-directory: comm/undergraduate
         run: |
           set -e
-          ls -l hutbthesis_main.pdf opening_report.pdf
-          echo "---- 论文页数 ----"
-          pdfinfo hutbthesis_main.pdf | grep -E "Pages|Page size"
-          echo "---- 开题报告页数 ----"
-          pdfinfo opening_report.pdf | grep -E "Pages|Page size"
           for f in hutbthesis_main.pdf opening_report.pdf; do
-            pages=$(pdfinfo "$f" | awk '/^Pages:/{print $2}')
-            if [ -z "$pages" ] || [ "$pages" -lt 1 ]; then
-              echo "❌ $f 页数异常：$pages"; exit 1
+            if [ ! -s "$f" ]; then echo "❌ 缺少产物：$f"; exit 1; fi
+            size=$(wc -c < "$f")
+            head5=$(head -c 5 "$f")
+            tail5=$(tail -c 5 "$f")
+            echo "$f | ${size} 字节 | 头=$head5 | 尾=$tail5"
+            if [ "$head5" != "%PDF-" ]; then echo "❌ $f 不是合法 PDF"; exit 1; fi
+            if [ "$size" -lt 50000 ]; then echo "❌ $f 体积异常（$size 字节）"; exit 1; fi
+            # pdfinfo 若可用，再校验页数
+            if command -v pdfinfo >/dev/null 2>&1; then
+              pages=$(pdfinfo "$f" | awk '/^Pages:/{print $2}')
+              echo "   页数：${pages}"
+              if [ -z "$pages" ] || [ "$pages" -lt 1 ]; then echo "❌ $f 页数异常"; exit 1; fi
             fi
           done
           echo "✅ 两个 PDF 均生成成功"
