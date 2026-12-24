@@ -10,7 +10,7 @@
 ```
 comm/
 ├── code/                  # 仿真代码
-│   └── verify_files.py   #验证所有文件
+│   └── verify_kinesis.py   #验证所有文件
 ├── docs/                  # 过程与复现文档
 │   └── KINESIS_setup.md # KINESIS搭建实例
 └── undergraduate/         # 毕业论文（LaTeX）
