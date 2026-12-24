@@ -1,0 +1,10 @@
+# 仿真端依赖（Python 3.7，配套 CARLA 0.9.11 服务端）
+#
+# carla 0.9.11 不在 PyPI 上提供，它由 CARLA 安装包内
+#   data/CARLA_0.9.11/WindowsNoEditor/PythonAPI/carla/dist/carla-0.9.11-py3.7-win-amd64.egg
+# 解包安装得到（pip 直接装该 egg 会报 UnicodeDecodeError）。
+numpy==1.21.6
+
+# 说明：后续视觉处理与上位机依赖（Python 3.11 训练/应用环境另建，不放这里）
+# opencv-python<=4.6.0.66   # 若要在 Python 3.7 下做标定与显示
+# PySide6                   # 上位机，需要 Python 3.9+
