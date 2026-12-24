@@ -6,13 +6,17 @@ on:
     branches:
       - master
     paths:
-      - 'comm/undergraduate/**'   # 只有 comm/undergraduate 目录下的文件被修改时才会触发
+      - 'comm/undergraduate/**'          # 只有 comm/undergraduate 目录下的文件被修改时才会触发
+      - '.github/workflows/comm.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
   pull_request:
     branches:
       - master
     paths:
       - 'comm/undergraduate/**'
-    
+      - '.github/workflows/comm.yml'
+  # 支持在 Actions 页面手动点击 Run workflow 触发（调试用）
+  workflow_dispatch:
+
 jobs:
   work:
     runs-on: ubuntu-latest
@@ -25,6 +29,7 @@ jobs:
           fetch-depth: 0
 
       # 触发基于水下工作环境的传感器与通信链路仿真系统论文的 action
+      # 论文使用 BibTeX（content/reference.bib），latexmk 会自动调用 bibtex
       - name: Compile Comm LaTeX document
         uses: xu-cheng/latex-action@v3
         with:
@@ -37,12 +42,6 @@ jobs:
             apk add msttcorefonts-installer fontconfig
             update-ms-fonts
             fc-cache -f
-      - uses: actions/upload-artifact@v4
-        with:
-          name: comm
-          path: |
-            comm/undergraduate/hutbthesis_main.pdf
-            comm/undergraduate/opening_report.pdf
 
       # 开题报告：与论文同一套检查，编译不通过即 CI 失败
       - name: Compile Comm opening report
@@ -56,3 +55,28 @@ jobs:
             apk add msttcorefonts-installer fontconfig
             update-ms-fonts
             fc-cache -f
+
+      # 产物自检：两个 PDF 必须存在且页数正常，否则视为失败
+      - name: Check generated PDFs
+        working-directory: comm/undergraduate
+        run: |
+          set -e
+          ls -l hutbthesis_main.pdf opening_report.pdf
+          echo "---- 论文页数 ----"
+          pdfinfo hutbthesis_main.pdf | grep -E "Pages|Page size"
+          echo "---- 开题报告页数 ----"
+          pdfinfo opening_report.pdf | grep -E "Pages|Page size"
+          for f in hutbthesis_main.pdf opening_report.pdf; do
+            pages=$(pdfinfo "$f" | awk '/^Pages:/{print $2}')
+            if [ -z "$pages" ] || [ "$pages" -lt 1 ]; then
+              echo "❌ $f 页数异常：$pages"; exit 1
+            fi
+          done
+          echo "✅ 两个 PDF 均生成成功"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comm
+          path: |
+            comm/undergraduate/hutbthesis_main.pdf
+            comm/undergraduate/opening_report.pdf
