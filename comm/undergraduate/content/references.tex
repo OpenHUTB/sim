@@ -4,7 +4,8 @@
 % 1. 本文件使用 thebibliography + \bibitem 手工维护，正文引用使用 \cite{refX}，不需要运行 biber。
 % 2. 当前为开题阶段版本（18 条，均已在正文第一章实际引用）；毕业论文终稿不得低于 40 篇，后续按章节补充。
 % 3. 每条文献的卷期、页码与 DOI 均按 Crossref（api.crossref.org）返回的官方元数据著录，可逐条核验。
-% 4. 格式参照 GB/T 7714：作者姓全大写、名取首字母；中文文献按中文期刊格式著录。
+% 4. 编号按正文首次引用顺序排列（GB/T 7714 顺序编码制），refN 与实际打印序号 [N] 一一对应。
+% 5. 格式参照 GB/T 7714：作者姓全大写、名取首字母；中文文献按中文期刊格式著录。
 
 \cleardoublepage
 \sloppy
@@ -13,26 +14,24 @@
 \setlength{\itemsep}{0pt}
 \addcontentsline{toc}{chapter}{参考文献}
 
-% ---- 中文文献 ----
-\bibitem{ref1} 乔钢, 刘凇佐, 刘奇佩. 水声通信网络协议、仿真与试验综述[J]. 水下无人系统学报, 2017(2). DOI: 10.11993/j.issn.2096-3920.2017.02.002.
-\bibitem{ref2} 黄思越, 李姜辉, 刘春山, 王俊峰. 水声通信多径信道建模研究进展与展望[J]. 声学技术, 2025. DOI: 10.16300/j.cnki.1000-3630.24072302.
-\bibitem{ref3} 赵孜豪, 刘凇佐, 潘辰宇, 颜宏璐, 李晗, 乔钢. 水声通信信道建模: 方法、工具与发展趋势[J]. 中国舰船研究. DOI: 10.19693/j.issn.1673-3185.05367.
-\bibitem{ref13} 徐玉如, 庞永杰, 甘永, 等. 智能水下机器人技术展望[J]. 智能系统学报, 2006, 1(1): 9-16.
-
-% ---- 外文会议/期刊文献 ----
-\bibitem{ref4} POTOKAR E, ASHFORD S, KAESS M, MANGELSON J G. HoloOcean: An underwater robotics simulator[C]//2022 International Conference on Robotics and Automation (ICRA). Philadelphia: IEEE, 2022: 3040-3046. DOI: 10.1109/ICRA46639.2022.9812353.
-\bibitem{ref5} POTOKAR E, LAY K, NORMAN K, BENHAM D, NEILSEN T B, KAESS M, MANGELSON J G. HoloOcean: Realistic sonar simulation[C]//2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Kyoto: IEEE, 2022: 8450-8456. DOI: 10.1109/IROS47612.2022.9981119.
-\bibitem{ref6} AMER A, ÁLVAREZ-TUÑÓN O, UĞURLU H İ, LE FEVRE SEJERSEN J, BRODSKIY Y, KAYACAN E. UNav-Sim: A visually realistic underwater robotics simulator and synthetic data-generation framework[C]//2023 21st International Conference on Advanced Robotics (ICAR). Abu Dhabi: IEEE, 2023: 570-576. DOI: 10.1109/ICAR58858.2023.10406819.
-\bibitem{ref7} CIEŚLAK P. Stonefish: An advanced open-source simulation tool designed for marine robotics, with a ROS interface[C]//OCEANS 2019 - Marseille. Marseille: IEEE, 2019: 1-6. DOI: 10.1109/OCEANSE.2019.8867434.
-\bibitem{ref8} MANHÃES M M M, SCHERER S A, VOSS M, DOUAT L R, RAUSCHENBACH T. UUV Simulator: A Gazebo-based package for underwater intervention and multi-robot simulation[C]//OCEANS 2016 MTS/IEEE Monterey. Monterey: IEEE, 2016: 1-8. DOI: 10.1109/OCEANS.2016.7761080.
-\bibitem{ref15} ZHANG M M, CHOI W S, HERMAN J, DAVIS D, VOGT C, MCCARRIN M, VIJAY Y, DUTIA D, LEW W, PETERS S, BINGHAM B. DAVE aquatic virtual environment: Toward a general underwater robotics simulator[C]//2022 IEEE/OES Autonomous Underwater Vehicles Symposium (AUV). Singapore: IEEE, 2022: 1-8. DOI: 10.1109/AUV53081.2022.9965808.
-\bibitem{ref9} STOJANOVIC M, PREISIG J. Underwater acoustic communication channels: Propagation models and statistical characterization[J]. IEEE Communications Magazine, 2009, 47(1): 84-89. DOI: 10.1109/MCOM.2009.4752682.
-\bibitem{ref14} BELLINGHAM J G, RAJAN K. Robotics in remote and hostile environments[J]. Science, 2007, 318(5853): 1098-1102. DOI: 10.1126/science.1146230.
-\bibitem{ref16} SONG J, MA H, BAGOREN O, SETHURAMAN A, ZHANG Y, SKINNER K A. OceanSim: A GPU-accelerated underwater robot perception simulation framework[C]//2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Hangzhou: IEEE, 2025: 1526-1533. DOI: 10.1109/IROS60139.2025.11246878.
-\bibitem{ref17} CERQUEIRA R, TROCOLI T, ALBIEZ J, OLIVEIRA L. A rasterized ray-tracer pipeline for real-time, multi-device sonar simulation[J]. Graphical Models, 2020, 111: 101086. DOI: 10.1016/j.gmod.2020.101086.
-\bibitem{ref12} LUO H, WU K, RUBY R, HONG F, GUO Z, NI L M. Simulation and experimentation platforms for underwater acoustic sensor networks: Advancements and challenges[J]. ACM Computing Surveys, 2017, 50(2): 1-44. DOI: 10.1145/3040990.
+% ---- 按正文首次引用顺序排列（refN 与打印序号 [N] 一致） ----
+\bibitem{ref1} BELLINGHAM J G, RAJAN K. Robotics in remote and hostile environments[J]. Science, 2007, 318(5853): 1098-1102. DOI: 10.1126/science.1146230.
+\bibitem{ref2} 徐玉如, 庞永杰, 甘永, 等. 智能水下机器人技术展望[J]. 智能系统学报, 2006, 1(1): 9-16.
+\bibitem{ref3} STOJANOVIC M, PREISIG J. Underwater acoustic communication channels: Propagation models and statistical characterization[J]. IEEE Communications Magazine, 2009, 47(1): 84-89. DOI: 10.1109/MCOM.2009.4752682.
+\bibitem{ref4} 黄思越, 李姜辉, 刘春山, 王俊峰. 水声通信多径信道建模研究进展与展望[J]. 声学技术, 2025. DOI: 10.16300/j.cnki.1000-3630.24072302.
+\bibitem{ref5} ALDHAHERI S, HU Y, XIE Y, WU P, KANOULAS D, LIU Y. Underwater robotic simulators review for autonomous system development[J]. arXiv preprint, 2025. arXiv: 2504.06245. DOI: 10.48550/arXiv.2504.06245.
+\bibitem{ref6} LUO H, WU K, RUBY R, HONG F, GUO Z, NI L M. Simulation and experimentation platforms for underwater acoustic sensor networks: Advancements and challenges[J]. ACM Computing Surveys, 2017, 50(2): 1-44. DOI: 10.1145/3040990.
+\bibitem{ref7} MANHÃES M M M, SCHERER S A, VOSS M, DOUAT L R, RAUSCHENBACH T. UUV Simulator: A Gazebo-based package for underwater intervention and multi-robot simulation[C]//OCEANS 2016 MTS/IEEE Monterey. Monterey: IEEE, 2016: 1-8. DOI: 10.1109/OCEANS.2016.7761080.
+\bibitem{ref8} CIEŚLAK P. Stonefish: An advanced open-source simulation tool designed for marine robotics, with a ROS interface[C]//OCEANS 2019 - Marseille. Marseille: IEEE, 2019: 1-6. DOI: 10.1109/OCEANSE.2019.8867434.
+\bibitem{ref9} ZHANG M M, CHOI W S, HERMAN J, DAVIS D, VOGT C, MCCARRIN M, VIJAY Y, DUTIA D, LEW W, PETERS S, BINGHAM B. DAVE aquatic virtual environment: Toward a general underwater robotics simulator[C]//2022 IEEE/OES Autonomous Underwater Vehicles Symposium (AUV). Singapore: IEEE, 2022: 1-8. DOI: 10.1109/AUV53081.2022.9965808.
+\bibitem{ref10} POTOKAR E, ASHFORD S, KAESS M, MANGELSON J G. HoloOcean: An underwater robotics simulator[C]//2022 International Conference on Robotics and Automation (ICRA). Philadelphia: IEEE, 2022: 3040-3046. DOI: 10.1109/ICRA46639.2022.9812353.
+\bibitem{ref11} POTOKAR E, LAY K, NORMAN K, BENHAM D, NEILSEN T B, KAESS M, MANGELSON J G. HoloOcean: Realistic sonar simulation[C]//2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Kyoto: IEEE, 2022: 8450-8456. DOI: 10.1109/IROS47612.2022.9981119.
+\bibitem{ref12} AMER A, ÁLVAREZ-TUÑÓN O, UĞURLU H İ, LE FEVRE SEJERSEN J, BRODSKIY Y, KAYACAN E. UNav-Sim: A visually realistic underwater robotics simulator and synthetic data-generation framework[C]//2023 21st International Conference on Advanced Robotics (ICAR). Abu Dhabi: IEEE, 2023: 570-576. DOI: 10.1109/ICAR58858.2023.10406819.
+\bibitem{ref13} 乔钢, 刘凇佐, 刘奇佩. 水声通信网络协议、仿真与试验综述[J]. 水下无人系统学报, 2017(2). DOI: 10.11993/j.issn.2096-3920.2017.02.002.
+\bibitem{ref14} CERQUEIRA R, TROCOLI T, ALBIEZ J, OLIVEIRA L. A rasterized ray-tracer pipeline for real-time, multi-device sonar simulation[J]. Graphical Models, 2020, 111: 101086. DOI: 10.1016/j.gmod.2020.101086.
+\bibitem{ref15} SONG J, MA H, BAGOREN O, SETHURAMAN A, ZHANG Y, SKINNER K A. OceanSim: A GPU-accelerated underwater robot perception simulation framework[C]//2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). Hangzhou: IEEE, 2025: 1526-1533. DOI: 10.1109/IROS60139.2025.11246878.
+\bibitem{ref16} 赵孜豪, 刘凇佐, 潘辰宇, 颜宏璐, 李晗, 乔钢. 水声通信信道建模: 方法、工具与发展趋势[J]. 中国舰船研究. DOI: 10.19693/j.issn.1673-3185.05367.
+\bibitem{ref17} GUO J, SONG S, CHEN H, HUANGFU B, LIU J, CUI J H. Aqua-Sim fourth generation: Towards general and intelligent simulation for underwater acoustic networks[J]. arXiv preprint, 2024. arXiv: 2410.20698. DOI: 10.48550/arXiv.2410.20698.
 \bibitem{ref18} MASIERO R, AZAD S, FAVARO F, PETRANI M, TOSO G, GUERRA F, CASARI P, ZORZI M. DESERT Underwater: An NS-Miracle-based framework to design, simulate, emulate and realize test-beds for underwater network protocols[C]//2012 Oceans - Yeosu. Yeosu: IEEE, 2012: 1-10. DOI: 10.1109/OCEANS-Yeosu.2012.6263524.
-\bibitem{ref11} GUO J, SONG S, CHEN H, HUANGFU B, LIU J, CUI J H. Aqua-Sim fourth generation: Towards general and intelligent simulation for underwater acoustic networks[J]. arXiv preprint, 2024. arXiv: 2410.20698. DOI: 10.48550/arXiv.2410.20698.
-\bibitem{ref10} ALDHAHERI S, HU Y, XIE Y, WU P, KANOULAS D, LIU Y. Underwater robotic simulators review for autonomous system development[J]. arXiv preprint, 2025. arXiv: 2504.06245. DOI: 10.48550/arXiv.2504.06245.
 
 \end{thebibliography}
