@@ -42,3 +42,17 @@ jobs:
           name: comm
           path: |
             comm/undergraduate/hutbthesis_main.pdf
+            comm/undergraduate/opening_report.pdf
+
+      # 开题报告：与论文同一套检查，编译不通过即 CI 失败
+      - name: Compile Comm opening report
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: comm/undergraduate
+          root_file: opening_report.tex
+          texlive_version: 2023
+          latexmk_use_xelatex: true
+          pre_compile: |
+            apk add msttcorefonts-installer fontconfig
+            update-ms-fonts
+            fc-cache -f
