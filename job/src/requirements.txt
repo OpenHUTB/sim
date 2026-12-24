@@ -1,0 +1,15 @@
+# job 模块（基于 MuJoCo 的水下作业交互仿真系统）依赖
+# 版本按本机 .venv 实测环境填写，安装命令见 job/src/README.md
+
+# 物理引擎与数值计算
+mujoco==4.2.0
+numpy==2.4.6
+
+# 强化学习环境接口（第 3 章 PPO 抓取控制使用）
+gymnasium==1.4.0
+
+# 绘图与实验曲线（论文图表统一由脚本生成）
+matplotlib==3.11.2
+
+# 深度学习框架（第 3 章 PPO 训练时再安装，按显卡 CUDA 版本选择 CPU 或 GPU 轮子）
+# torch==2.x.x
