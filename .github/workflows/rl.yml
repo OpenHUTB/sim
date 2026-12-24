@@ -1,0 +1,47 @@
+name: rl latex CI/CD
+
+on: 
+  push:
+    branches:
+      - master
+    paths:
+      - 'rl/undergraduate/**'          # 只有 rl/undergraduate 目录下的文件被修改时才会触发
+      - '.github/workflows/rl.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'rl/undergraduate/**'
+      - '.github/workflows/rl.yml'
+  # 支持在 Actions 页面手动点击 Run workflow 触发（调试用）
+  workflow_dispatch:
+
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # github action 默认签出只包含最后一次提交
+          # 解决方案参考：https://stackoverflow.com/questions/62334460/git-history-in-a-github-action
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Compile rl LaTeX document
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: rl/undergraduate
+          root_file: hutbthesis_main.tex
+          texlive_version: 2023
+          latexmk_use_xelatex: true
+          # 下载安装Times New Roman字体
+          pre_compile: |
+            apk add msttcorefonts-installer fontconfig
+            update-ms-fonts
+            fc-cache -f
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rl
+          path: |
+            rl/undergraduate/hutbthesis_main.pdf

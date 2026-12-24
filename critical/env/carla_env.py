@@ -127,6 +127,8 @@ class CarlaEnv:
         # 生成自车（环境唯一负责的 actor）
         self._spawn_ego()
 
+        route_factory = self.scenario_params.get('route_factory')
+        self._route_end = route_factory(self.map)[-1].transform if route_factory else None
         # 挂载传感器
         self._attach_sensors()
 
@@ -136,10 +138,13 @@ class CarlaEnv:
 
         return self._get_state()
 
-    def step(self, action):
+    def step(self, action=None, external_control=False):
         """执行动作，返回 (state, reward, done, info)"""
         self._step_count += 1
-        self._apply_action(action)
+        if not external_control:
+            if action is None:
+                raise ValueError("Model control requires an action")
+            self._apply_action(action)
         self.world.tick()
 
         state = self._get_state()
@@ -238,17 +243,25 @@ class CarlaEnv:
         if ego_bp is None:
             ego_bp = bp_lib.filter("vehicle.*")[0]
 
-        start_idx = self.scenario_params.get(
-            "spawn_index", DEFAULT_SPAWN_INDEX) % n
-        for offset in range(n):
-            idx = (start_idx + offset) % n
-            self.ego_vehicle = self.world.try_spawn_actor(ego_bp, spawn_points[idx])
-            if self.ego_vehicle is not None:
-                break
-
-        if self.ego_vehicle is None:
-            raise RuntimeError(
-                "自车生成失败: 所有 %d 个 spawn point 均被占用" % n)
+        factory = self.scenario_params.get('spawn_transform_factory')
+        if factory is not None:
+            transform = factory(self.map)
+            self.ego_vehicle = self.world.try_spawn_actor(ego_bp, transform)
+            if self.ego_vehicle is None:
+                raise RuntimeError('Configured scenario spawn is occupied; no fallback used')
+        else:
+            start_idx = self.scenario_params.get(
+                "spawn_index", DEFAULT_SPAWN_INDEX) % n
+    
+            for offset in range(n):
+                idx = (start_idx + offset) % n
+                self.ego_vehicle = self.world.try_spawn_actor(ego_bp, spawn_points[idx])
+                if self.ego_vehicle is not None:
+                    break
+    
+            if self.ego_vehicle is None:
+                raise RuntimeError(
+                    "自车生成失败: 所有 %d 个 spawn point 均被占用" % n)
 
         init_speed = self.scenario_params.get("ego_speed_ms", 0.0)
         if init_speed > 0:
@@ -297,39 +310,104 @@ class CarlaEnv:
     # ==================================================================
     # 状态采集
     # ==================================================================
+    def _get_target(self):
+        ego_loc = self.ego_vehicle.get_location()
+
+        closest_ped = None
+        closest_loc = None
+        min_distance = float("inf")
+
+        for ped, ctrl in (self.pedestrians or []):
+            if ped is None or not ped.is_alive:
+                continue
+
+            ped_loc = ped.get_location()
+
+            dx = ped_loc.x - ego_loc.x
+            dy = ped_loc.y - ego_loc.y
+            distance = (dx ** 2 + dy ** 2) ** 0.5
+
+            if distance < min_distance:
+                min_distance = distance
+                closest_ped = ped
+                closest_loc = ped_loc
+
+        if closest_ped is not None:
+            return closest_ped, closest_loc, min_distance
+
+        if self.adv_vehicle is not None and self.adv_vehicle.is_alive:
+            target_loc = self.adv_vehicle.get_location()
+
+            dx = target_loc.x - ego_loc.x
+            dy = target_loc.y - ego_loc.y
+            distance = (dx ** 2 + dy ** 2) ** 0.5
+
+            return self.adv_vehicle, target_loc, distance
+
+        return None, None, 100.0
+
 
     def _get_state(self):
-        """6 维观测: [ego_x, ego_y, adv_x, adv_y, ego_speed, distance]"""
+        """6维观测：[ego_x, ego_y, target_x, target_y, ego_speed, distance]"""
         ego_loc = self.ego_vehicle.get_location()
         ego_s = self._get_ego_speed()
 
-        if self.adv_vehicle is not None:
-            adv_loc = self.adv_vehicle.get_location()
-            dist = distance_between_vehicles(self.ego_vehicle, self.adv_vehicle)
-            return np.array([ego_loc.x, ego_loc.y, adv_loc.x, adv_loc.y,
-                             ego_s, dist], dtype=np.float32)
-        return np.array([ego_loc.x, ego_loc.y, 0.0, 0.0,
-                         ego_s, 100.0], dtype=np.float32)
+        target, target_loc, distance = self._get_target()
+
+        if target is None:
+            target_x = 0.0
+            target_y = 0.0
+        else:
+            target_x = target_loc.x
+            target_y = target_loc.y
+        return np.array([ego_loc.x, ego_loc.y, target_x, target_y,
+                         ego_s, distance], dtype=np.float32)
 
     def _get_ego_speed(self):
         return speed_ms(self.ego_vehicle)
 
     def _get_distance(self):
-        if self.adv_vehicle is not None:
-            return distance_between_vehicles(self.ego_vehicle, self.adv_vehicle)
-        return 100.0
+        target, target_loc, distance = self._get_target()
+        return distance
 
     def _get_rel_speed(self):
-        ego_s = self._get_ego_speed()
-        if self.adv_vehicle is not None:
-            return ego_s - speed_ms(self.adv_vehicle)
-        return ego_s
+        target, target_loc, distance = self._get_target()
+
+        if target is None:
+            return 0.0
+
+        if distance <= 1e-6:
+            return 0.0
+
+        ego_vel = self.ego_vehicle.get_velocity()
+        ego_loc = self.ego_vehicle.get_location()
+        target_vel = target.get_velocity()
+
+        # 自车指向目标的单位方向
+        ux = (target_loc.x - ego_loc.x) / distance
+        uy = (target_loc.y - ego_loc.y) / distance
+
+        # 自车相对目标的速度
+        relative_vx = ego_vel.x - target_vel.x
+        relative_vy = ego_vel.y - target_vel.y
+
+        # 投影到目标方向：接近时为正
+        closing_speed = (
+                relative_vx * ux
+                + relative_vy * uy
+        )
+
+        return max(0.0, closing_speed)
 
     # ==================================================================
     # 终止判定
     # ==================================================================
 
     def _is_done(self):
+        from scenarios.road_layout import reached_end
+        if getattr(self, '_route_end', None) is not None:
+            if reached_end(self.ego_vehicle.get_location(), self._route_end):
+                return True
         if self.collision_sensor is not None and self.collision_sensor.collided:
             return True
         if self._step_count >= self._max_steps:

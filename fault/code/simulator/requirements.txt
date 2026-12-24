@@ -1,0 +1,15 @@
+# HoloOcean 仿真接入层依赖（按本机 .venv 实际环境，Python 3.13.2 / Windows）
+# 说明：holoocean 客户端本体不在 PyPI，需从源码安装，见 ../../docs/holoocean_setup.md
+holoocean==2.4.0
+
+# 客户端直接依赖（setup.py 声明，版本取自本机环境）
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pywin32==312; platform_system == "Windows"
+posix_ipc>=1.0.0; platform_system == "Linux"
+
+# 客户端运行时实际安装的通信/工具依赖（本机已装）
+lcm==1.5.3
+psutil==7.2.2
+pynput==1.8.2
