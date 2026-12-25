@@ -1,10 +1,35 @@
 %!TEX root = ../csuthesis_main.tex
-\keywordsen{HUTB\ \ LaTeX\ \ Template}
+\keywordsen{musculoskeletal model; high-dimensional overactuated system; reinforce-
+	ment learning; muscle synergy; hand–foot coordination}
 \begin{abstracten}
 
-LaTeX can be compiled into a pdf of uniform format using the set template.At present, most domestic publishers and universities still use word. Because of its powerful function and flexibility, when faced with fixed-form papers by novices, simple matters such as typesetting, numbering, and reference documents will bring many difficulties and troubles. For some problems that need to be modified throughout, to achieve the efficiency of LaTeX, it requires a high level of skill for word users.
-
-In order to focus on the writing of papers, many international journals and universities support the writing and submission of LaTeX. Novices don't need to care about formatting issues. They only need to use a few symbolic labels step by step to get the documents that meet the requirements. And when you need to modify the entire format, you can directly recompile the template file by replacing or modifying the template file. This is incredible for the word novice to use the word.
-
+Human movement is produced by hundreds of musculotendon units acting on the
+skeleton, so actuators far outnumber task degrees of freedom and the body is a typi-
+cal high-dimensional overactuated system. Torque-controlled humanoids do not model
+joint constraints, musculotendon nonlinearity and antagonist co-activation, so their ac-
+tivations are not comparable with electromyography (EMG). Muscle-driven simulation
+closes this gap, yet three bottlenecks remain: an excessively high-dimensional action
+space, an upper body excluded from control, and accuracy that is hard to quantify.
+Based on the open-source framework KINESIS and the simulation suite MyoSuite, this
+thesis studies the controllability and measurability of such systems.
+(1) To address the uncontrolled upper limbs of the native framework, upper-limb
+actuation is enabled on a 290-muscle full-body model, and a coordination-constrained
+reward is built from hand endpoint tracking, the relative timing of hand-foot contact and
+swing phases, trunk balance, and an energy regularizer. The resulting scheme extends
+supported motions from lower-limb locomotion to compound tasks such as walking while
+reaching and picking up objects while standing.
+(2) To address inefficient exploration and oscillatory outputs in the 290-dimensional
+action space, a three-stage scheme is proposed: synergy-basis extraction, low-dimensional
+policy and decoder-based reconstruction. a basis is extracted from baseline activations,
+the policy outputs synergy coefficients, and a decoder with state-dependent residual cor-
+rections restores full-dimensional activations. Task performance retention, rather than
+explained variance, is used to calibrate dimensionality: a dimension-accuracy curve gives
+the minimal dimension that preserves joint and endpoint accuracy, and the accuracy cost
+is quantified.
+(3) To address scattered evaluation criteria, a five-level metric system and test
+protocol are established at joint, endpoint, task, trajectory-quality and physiological
+levels, adding endpoint position error, contact timing error, smoothness and steady-state
+error; conclusions rely on fixed-seed repetitions, standard-error reporting, significance
+tests and ablations.
 
 \end{abstracten}
