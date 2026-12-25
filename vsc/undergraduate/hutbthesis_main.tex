@@ -1,4 +1,5 @@
 %!TEX program = xelatex
+% !BIB program = biber
 
 \documentclass[AutoFakeBold]{hutbthesis}
 
@@ -9,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{xeCJKfntef}
+\addbibresource{content/reference.bib}
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \IfFontExistsTF{Noto Serif CJK SC}{%
@@ -67,7 +69,8 @@
 \include{content/chapter5}
 \include{content/chapter6}
 
-\include{content/references}
+\addcontentsline{toc}{chapter}{参考文献}
+\printbibliography
 \include{content/acknowledgements}
 
 % 如无附录，可以注释以下两行；保留入口便于后续扩展。

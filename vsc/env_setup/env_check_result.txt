@@ -1,0 +1,28 @@
+============================================
+  CarlaAir 开发环境自检
+============================================
+  Python: 3.10.22
+
+  [PASS] 依赖可导入：carla
+  [PASS] 依赖可导入：airsim
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.22)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+  [PASS] 依赖可导入：pygame
+  [PASS] 依赖可导入：numpy
+  [PASS] 依赖可导入（可选）：cv2
+  [PASS] 依赖可导入（可选）：PIL
+
+  [PASS] CARLA 端口 2000 监听中
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town10HD.bin 
+  [PASS] CARLA 世界可访问，地图：Carla/Maps/Town10HD
+
+  [PASS] AirSim 端口 41451 监听中
+Connected!
+Client Ver:1 (Min Req: 1), Server Ver:1 (Min Req: 1)
+
+  [PASS] AirSim RPC 连接成功
+
+============================================
+  结果：10 PASS, 0 FAIL, 0 WARN
+  状态：全部检查通过
+============================================

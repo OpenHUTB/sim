@@ -1,1 +1,161 @@
-% 参考文献采用 thebibliography，不需要 biber。
+% 参考文献数据库（GB/T 7714-2015，由 biblatex + biber 处理）
+% 正文使用 \cite{key} 交叉引用，未在正文引用的条目不会出现在参考文献表中。
+
+% ============ 空地一体 / 仿真平台 ============
+
+@inproceedings{dosovitskiy2017carla,
+  author    = {Dosovitskiy, Alexey and Ros, German and Codevilla, Felipe and L{\'o}pez, Antonio and Koltun, Vladlen},
+  title     = {CARLA: An Open Urban Driving Simulator},
+  booktitle = {Proceedings of the 1st Annual Conference on Robot Learning (CoRL)},
+  year      = {2017},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {78},
+  pages     = {1--16},
+  publisher = {PMLR},
+  eprint    = {1711.03938},
+  archiveprefix = {arXiv},
+}
+
+@inproceedings{shah2017airsim,
+  author    = {Shah, Shital and Dey, Debadeepta and Lovett, Chris and Kapoor, Ashish},
+  title     = {AirSim: High-Fidelity Visual and Physical Simulation for Autonomous Vehicles},
+  booktitle = {Field and Service Robotics (FSR)},
+  year      = {2017},
+  pages     = {621--635},
+  eprint    = {1705.05065},
+  archiveprefix = {arXiv},
+}
+
+@article{kong2025driving,
+  author  = {孔令智 and 田毕江 and 熊昌安 and 等},
+  title   = {汽车驾驶模拟器的应用研究综述},
+  journal = {公路与汽运},
+  year    = {2025},
+  volume  = {41},
+  number  = {4},
+  pages   = {1--9},
+  doi     = {10.20035/j.issn.1671-2668.2025.04.001},
+}
+
+@article{wang2020framework,
+  author  = {王俊达 and 卿杜政},
+  title   = {柔性可扩展装备体系对抗仿真建模框架研究},
+  journal = {现代防御技术},
+  year    = {2020},
+  volume  = {48},
+  number  = {4},
+  pages   = {122--131},
+}
+
+% ============ 智能代码辅助 / 代码补全 ============
+
+@article{jiang2024surveycodegen,
+  author  = {Jiang, Juyong and Wang, Fan and Shen, Jiasi and Kim, Sungju and Kim, Sunghun},
+  title   = {A Survey on Large Language Models for Code Generation},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  year    = {2024},
+  eprint  = {2406.00515},
+  archiveprefix = {arXiv},
+}
+
+@article{husein2025codecompletion,
+  author  = {Husein, Rasha Ahmad and Aburajouh, Hala and Catal, Cagatay},
+  title   = {Large Language Models for Code Completion: A Systematic Literature Review},
+  journal = {Computer Standards \& Interfaces},
+  year    = {2025},
+  volume  = {92},
+  pages   = {103917},
+  doi     = {10.1016/j.csi.2024.103917},
+}
+
+@inproceedings{izadi2024pract,
+  author    = {Izadi, Maliheh and Katzy, Jonathan},
+  title     = {Language Models for Code Completion: A Practical Evaluation},
+  booktitle = {Proceedings of the IEEE/ACM 46th International Conference on Software Engineering (ICSE)},
+  year      = {2024},
+  pages     = {1--13},
+  doi       = {10.1145/3597503.3639138},
+}
+
+@article{yang2020completesurvey,
+  author  = {杨博 and 张能 and 李善平 and 等},
+  title   = {智能代码补全研究综述},
+  journal = {软件学报},
+  year    = {2020},
+  volume  = {31},
+  number  = {5},
+  pages   = {1435--1453},
+  doi     = {10.13328/j.cnki.jos.005966},
+}
+
+@article{xu2025repair,
+  author  = {许鹏宇 and 况博裕 and 苏铓 and 等},
+  title   = {基于大语言模型的自动代码修复综述},
+  journal = {计算机研究与发展},
+  year    = {2025},
+  volume  = {62},
+  number  = {8},
+  pages   = {2040--2057},
+}
+
+@article{zou2025rag,
+  author  = {邹佰翰 and 汪莹 and 彭鑫 and 等},
+  title   = {重新审视代码补全中的检索增强策略},
+  journal = {软件学报},
+  year    = {2025},
+  volume  = {36},
+  number  = {6},
+  pages   = {2747--2773},
+  doi     = {10.13328/j.cnki.jos.007226},
+}
+
+@article{hostnik2025ragcompletion,
+  author  = {Hostnik, M. and \v{S}ikonja, R. M.},
+  title   = {Retrieval-Augmented Code Completion for Local Projects Using Large Language Models},
+  journal = {Expert Systems with Applications},
+  year    = {2025},
+  volume  = {292},
+  pages   = {128596},
+  doi     = {10.1016/j.eswa.2025.128596},
+}
+
+% ============ 插件化开发 / 编辑器扩展 / 协议 ============
+
+@misc{anthropic2025mcp,
+  author       = {{Anthropic}},
+  title        = {Model Context Protocol Specification},
+  year         = {2025},
+  howpublished = {Model Context Protocol Documentation},
+  url          = {https://modelcontextprotocol.io/specification/2025-11-25},
+  note         = {Accessed: 2026-12-24},
+}
+
+@misc{vscodeext,
+  author       = {{Microsoft}},
+  title        = {Extension Development in Visual Studio Code},
+  howpublished = {VS Code Documentation},
+  url          = {https://code.visualstudio.com/api},
+  year         = {2025},
+  note         = {Accessed: 2026-12-24},
+}
+
+@article{liu2023bim,
+  author  = {刘昌 and 周长鑫},
+  title   = {BIM 模型编码插件的开发与应用},
+  journal = {工程技术研究},
+  year    = {2023},
+  volume  = {8},
+  number  = {19},
+  pages   = {124--126},
+  doi     = {10.19537/j.cnki.2096-2789.2023.19.041},
+}
+
+@article{mao2024dialog,
+  author  = {茆凯成 and 康彦},
+  title   = {基于深度学习技术的智能对话插件开发研究——以心理健康领域为例},
+  journal = {中国新通信},
+  year    = {2024},
+  volume  = {26},
+  number  = {24},
+  pages   = {127--129},
+}
