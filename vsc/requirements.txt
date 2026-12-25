@@ -1,4 +1,23 @@
-﻿# 插件运行与打包所需 Python 依赖（开题阶段占位，后续按实际实现补充版本）
-# hutb
-# mcp
+﻿# 空地一体仿真（CarlaAir）Python 依赖清单
+# 对应 conda 环境名：carlaAir（Python 3.10）
+# 说明：carla 为本地发行版附带的 wheel（cp310-win_amd64），不通过 PyPI 安装。
 
+# --- 仿真框架 ---
+carla==0.9.16
+airsim==1.8.1
+
+# --- 数值与图像处理 ---
+numpy==2.2.6
+opencv-python==5.1.0.95
+opencv-contrib-python==5.1.0.95
+pillow==12.3.0
+
+# --- 图形/交互 ---
+pygame==2.6.1
+
+# --- RPC 通信（airsim 依赖） ---
+msgpack-python==0.5.6
+msgpack-rpc-python==0.4.1
+
+# --- 插件打包 / MCP（后续插件工程按实际实现补充版本） ---
+# mcp
