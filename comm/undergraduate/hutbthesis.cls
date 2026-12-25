@@ -200,7 +200,7 @@
 
 % 参考文献格式 GB/T7714-2015
 % 来自https://github.com/hushidong/biblatex-gb7714-2015
-% 参考文献本版采用手工编号 content/references.tex，不调用 biber。
+% 参考文献采用 BibTeX：条目见 content/reference.bib，样式 gbt7714-numerical（GB/T 7714-2015 顺序编码制）。
 % \RequirePackage[backend=biber,gbpub=false, style=gb7714-2015]{biblatex}
 
 \AtEndOfClass{
