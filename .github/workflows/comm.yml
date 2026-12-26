@@ -6,13 +6,17 @@ on:
     branches:
       - master
     paths:
-      - 'comm/undergraduate/**'   # 只有 comm/undergraduate 目录下的文件被修改时才会触发
+      - 'comm/undergraduate/**'          # 只有 comm/undergraduate 目录下的文件被修改时才会触发
+      - '.github/workflows/comm.yml'     # 修改本工作流自身时也触发，便于验证工作流改动
   pull_request:
     branches:
       - master
     paths:
       - 'comm/undergraduate/**'
-    
+      - '.github/workflows/comm.yml'
+  # 支持在 Actions 页面手动点击 Run workflow 触发（调试用）
+  workflow_dispatch:
+
 jobs:
   work:
     runs-on: ubuntu-latest
@@ -25,6 +29,7 @@ jobs:
           fetch-depth: 0
 
       # 触发基于水下工作环境的传感器与通信链路仿真系统论文的 action
+      # 论文使用 BibTeX（content/reference.bib），latexmk 会自动调用 bibtex
       - name: Compile Comm LaTeX document
         uses: xu-cheng/latex-action@v3
         with:
@@ -37,8 +42,45 @@ jobs:
             apk add msttcorefonts-installer fontconfig
             update-ms-fonts
             fc-cache -f
+
+      # 开题报告：与论文同一套检查，编译不通过即 CI 失败
+      - name: Compile Comm opening report
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: comm/undergraduate
+          root_file: opening_report.tex
+          texlive_version: 2023
+          latexmk_use_xelatex: true
+          pre_compile: |
+            apk add msttcorefonts-installer fontconfig
+            update-ms-fonts
+            fc-cache -f
+
+      # 产物自检：两个 PDF 必须存在、大小正常且是合法 PDF 头，否则视为失败
+      - name: Check generated PDFs
+        working-directory: comm/undergraduate
+        run: |
+          set -e
+          for f in hutbthesis_main.pdf opening_report.pdf; do
+            if [ ! -s "$f" ]; then echo "❌ 缺少产物：$f"; exit 1; fi
+            size=$(wc -c < "$f")
+            head5=$(head -c 5 "$f")
+            tail5=$(tail -c 5 "$f")
+            echo "$f | ${size} 字节 | 头=$head5 | 尾=$tail5"
+            if [ "$head5" != "%PDF-" ]; then echo "❌ $f 不是合法 PDF"; exit 1; fi
+            if [ "$size" -lt 50000 ]; then echo "❌ $f 体积异常（$size 字节）"; exit 1; fi
+            # pdfinfo 若可用，再校验页数
+            if command -v pdfinfo >/dev/null 2>&1; then
+              pages=$(pdfinfo "$f" | awk '/^Pages:/{print $2}')
+              echo "   页数：${pages}"
+              if [ -z "$pages" ] || [ "$pages" -lt 1 ]; then echo "❌ $f 页数异常"; exit 1; fi
+            fi
+          done
+          echo "✅ 两个 PDF 均生成成功"
+
       - uses: actions/upload-artifact@v4
         with:
           name: comm
           path: |
             comm/undergraduate/hutbthesis_main.pdf
+            comm/undergraduate/opening_report.pdf
