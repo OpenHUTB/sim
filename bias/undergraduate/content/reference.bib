@@ -1,32 +1,208 @@
-@book{knuth1984texbook,
-  title={The texbook},
-  author={Knuth, Donald Ervin and Bibby, Duane},
-  volume={15},
-  year={1984},
-  publisher={Addison-Wesley Reading}
+% 参考文献库（供 content/reference.bib 使用）
+% 所有条目均为真实可检索文献；其中 wang2026general 为尚未公开获取全文的作者稿件，
+% wang2026dataset 为已撤回的公开数据集记录，引用时请如实说明。
+
+@article{lecun2015deep,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Nature},
+  year    = {2015},
+  volume  = {521},
+  number  = {7553},
+  pages   = {436--444},
+  doi     = {10.1038/nature14539}
 }
-@book{lamport1994latex,
-  title={LATEX: a document preparation system: user's guide and reference manual},
-  author={Lamport, Leslie},
-  year={1994},
-  publisher={Addison-wesley}
+
+@inproceedings{glorot2010understanding,
+  author    = {Glorot, Xavier and Bengio, Yoshua},
+  title     = {Understanding the difficulty of training deep feedforward neural networks},
+  booktitle = {Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {9},
+  pages     = {249--256},
+  year      = {2010},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v9/glorot10a.html}
 }
-@article{pritchard1969statistical,
-  title={Statistical bibliography or bibliometrics},
-  author={Pritchard, Alan and others},
-  journal={Journal of documentation},
-  volume={25},
-  number={4},
-  pages={348--349},
-  year={1969},
-  publisher={New York}
+
+@inproceedings{he2015delving,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Delving deep into rectifiers: Surpassing human-level performance on {ImageNet} classification},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {1026--1034},
+  year      = {2015},
+  doi       = {10.1109/ICCV.2015.123}
 }
-@article{Pawlak1982Rough,
-  title={Rough sets},
-  author={Pawlak, Zdzisław},
-  journal={International Journal of Computer and Information Sciences},
-  volume={11},
-  number={5},
-  pages={341-356},
-  year={1982},
+
+@inproceedings{jacot2018neural,
+  author    = {Jacot, Arthur and Gabriel, Franck and Hongler, Cl{\'e}ment},
+  title     = {Neural tangent kernel: Convergence and generalization in neural networks},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {31},
+  pages     = {8571--8580},
+  year      = {2018},
+  note      = {arXiv:1806.07572}
+}
+
+@inproceedings{lee2018deep,
+  author    = {Lee, Jaehoon and Bahri, Yasaman and Novak, Roman and Schoenholz, Samuel S. and Pennington, Jeffrey and Sohl-Dickstein, Jascha},
+  title     = {Deep neural networks as {Gaussian} processes},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  note      = {arXiv:1711.00165}
+}
+
+@inproceedings{francazi2024igb,
+  author    = {Francazi, Emanuele and Lucchi, Aurelien and Baity-Jesi, Marco},
+  title     = {Initial guessing bias: How untrained networks favor some classes},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {13783--13839},
+  year      = {2024},
+  publisher = {PMLR},
+  doi       = {10.48550/arXiv.2306.00809}
+}
+
+@misc{bassi2026bias,
+  author        = {Bassi, Alberto and Baity-Jesi, Marco and Lucchi, Aurelien and Albert, Carlo and Francazi, Emanuele},
+  title         = {When bias meets trainability: Connecting theories of initialization},
+  year          = {2026},
+  howpublished  = {International Conference on Learning Representations (ICLR)},
+  note          = {arXiv:2505.12096},
+  eprint        = {2505.12096},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@article{buda2018systematic,
+  author  = {Buda, Mateusz and Maki, Atsuto and Mazurowski, Maciej A.},
+  title   = {A systematic study of the class imbalance problem in convolutional neural networks},
+  journal = {Neural Networks},
+  year    = {2018},
+  volume  = {106},
+  pages   = {249--259},
+  doi     = {10.1016/j.neunet.2018.07.011}
+}
+
+@misc{papyan2020prevalence,
+  author        = {Papyan, Vardan and Han, X. Y. and Donoho, David L.},
+  title         = {Prevalence of neural collapse during the terminal phase of deep learning training},
+  year          = {2020},
+  howpublished  = {Proceedings of the National Academy of Sciences},
+  note          = {arXiv:2008.08186},
+  eprint        = {2008.08186},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.1073/pnas.2015509117}
+}
+
+@article{elsken2019nas,
+  author  = {Elsken, Thomas and Metzen, Jan Hendrik and Hutter, Frank},
+  title   = {Neural architecture search: A survey},
+  journal = {Journal of Machine Learning Research},
+  year    = {2019},
+  volume  = {20},
+  number  = {55},
+  pages   = {1--21},
+  note    = {arXiv:1808.05377}
+}
+
+@inproceedings{zoph2017nas,
+  author    = {Zoph, Barret and Le, Quoc V.},
+  title     = {Neural architecture search with reinforcement learning},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  note      = {arXiv:1611.01578}
+}
+
+@article{robinson1997propagation,
+  author  = {Robinson, P. A. and Rennie, C. J. and Wright, J. J.},
+  title   = {Propagation and stability of waves of electrical activity in the cerebral cortex},
+  journal = {Physical Review E},
+  year    = {1997},
+  volume  = {56},
+  number  = {1},
+  pages   = {826--840},
+  doi     = {10.1103/PhysRevE.56.826}
+}
+
+@article{robinson2016eigenmodes,
+  author  = {Robinson, P. A. and others},
+  title   = {Eigenmodes of brain activity: Neural field theory predictions and comparison with experiment},
+  journal = {NeuroImage},
+  year    = {2016},
+  volume  = {142},
+  pages   = {79--98},
+  doi     = {10.1016/j.neuroimage.2016.04.050}
+}
+
+@article{gabay2017cortical,
+  author  = {Gabay, N. C. and Robinson, P. A.},
+  title   = {Cortical geometry as a determinant of brain activity eigenmodes: Neural field analysis},
+  journal = {Physical Review E},
+  year    = {2017},
+  volume  = {96},
+  number  = {3},
+  pages   = {032413},
+  doi     = {10.1103/PhysRevE.96.032413}
+}
+
+@article{atasoy2016human,
+  author  = {Atasoy, Selen and Donnelly, Isaac and Pearson, Joel},
+  title   = {Human brain networks function in connectome-specific harmonic waves},
+  journal = {Nature Communications},
+  year    = {2016},
+  volume  = {7},
+  pages   = {10340},
+  doi     = {10.1038/ncomms10340}
+}
+
+@article{breakspear2017dynamic,
+  author  = {Breakspear, Michael},
+  title   = {Dynamic models of large-scale brain activity},
+  journal = {Nature Neuroscience},
+  year    = {2017},
+  volume  = {20},
+  number  = {3},
+  pages   = {340--352},
+  doi     = {10.1038/nn.4497}
+}
+
+@article{pang2023geometric,
+  author  = {Pang, James C. and Aquino, Kevin M. and Oldehinkel, Marianne and Robinson, Peter A. and Fulcher, Ben D. and Breakspear, Michael and Fornito, Alex},
+  title   = {Geometric constraints on human brain function},
+  journal = {Nature},
+  year    = {2023},
+  volume  = {618},
+  number  = {7965},
+  pages   = {566--574},
+  doi     = {10.1038/s41586-023-06098-1}
+}
+
+@article{shuman2013emerging,
+  author  = {Shuman, David I. and Narang, Sunil K. and Frossard, Pascal and Ortega, Antonio and Vandergheynst, Pierre},
+  title   = {The emerging field of signal processing on graphs: Extending high-dimensional data analysis to networks and other irregular domains},
+  journal = {IEEE Signal Processing Magazine},
+  year    = {2013},
+  volume  = {30},
+  number  = {3},
+  pages   = {83--98},
+  doi     = {10.1109/MSP.2012.2235192}
+}
+
+@unpublished{wang2026general,
+  author = {Wang, Haidong and Liu, Zimin and Jiang, Linfeng},
+  title  = {General category bias occurs in untrained neural networks},
+  year   = {2026},
+  note   = {作者稿件，公开检索时未获取全文}
+}
+
+@misc{wang2026dataset,
+  author       = {Wang, Haidong and Liu, Zimin and Jiang, Linfeng},
+  title        = {General category bias occurs in untrained neural networks},
+  year         = {2026},
+  howpublished = {Science Data Bank},
+  doi          = {10.57760/sciencedb.015cw},
+  note         = {研究数据集，页面显示已发布撤回声明，暂不公开数据}
 }

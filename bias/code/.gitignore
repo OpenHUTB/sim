@@ -1,0 +1,5 @@
+# Local environment logs and Python caches must not be committed.
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
