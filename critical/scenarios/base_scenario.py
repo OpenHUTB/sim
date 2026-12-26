@@ -5,6 +5,7 @@
 import os
 import time
 import carla
+from scenarios.road_layout import route, spawn_transform, reached_end
 
 from config.carla_config import (
     CARLA_HOST, CARLA_PORT, CARLA_TIMEOUT,
@@ -144,6 +145,8 @@ class BaseScenario:
     def get_env_config(self):
         """返回供 CarlaEnv 使用的参数字典"""
         return {
+            "spawn_transform_factory": spawn_transform,
+            "route_factory": route,
             "weather": self.weather,
             "ego_speed_ms": self.ego_speed_ms,
             "max_steps": 500,
@@ -164,7 +167,7 @@ class BaseScenario:
         self.ego_vehicle = env.ego_vehicle  # 复用 env 的自车引用
         self.world = env.world
         self._spawn_scenario_actors_impl()
-        # 让物理引擎和行人AI控制器初始化（关键：否则行人不会动）
+        # 让物理引擎和行人AI控制器初始化
         for _ in range(10):
             self.world.tick()
         # 注册给 env
@@ -217,32 +220,39 @@ class BaseScenario:
         """子类覆盖：生成该场景的专属参与者"""
         self._spawn_ego()
 
-    def _spawn_ego(self, spawn_index=None):
-        """生成自车（带重试回退）"""
-        bp_lib = self.world.get_blueprint_library()
-        spawn_points = self.map.get_spawn_points()
-        n = len(spawn_points)
-        ego_bp = bp_lib.find(EGO_VEHICLE_BLUEPRINT) or bp_lib.filter("vehicle.*")[0]
+    def get_driving_route(self, carla_map):
+        return route(carla_map)
 
-        # 尝试默认 spawn point 及附近点
-        start_idx = (spawn_index if spawn_index is not None
-                     else DEFAULT_SPAWN_INDEX) % n
-        for offset in range(n):
-            idx = (start_idx + offset) % n
-            self.ego_vehicle = self.world.try_spawn_actor(ego_bp, spawn_points[idx])
-            if self.ego_vehicle is not None:
-                break
-
+    def _route_finished(self):
         if self.ego_vehicle is None:
-            raise RuntimeError(
-                "自车生成失败: 所有 %d 个 spawn point 均被占用，请重启 CARLA 或切换地图" % n)
+            return False
+        if not hasattr(self, '_route_end'):
+            self._route_end=route(self.world.get_map())[-1].transform
+        return reached_end(self.ego_vehicle.get_location(), self._route_end)
 
-        if self.ego_speed_ms > 0:
-            forward = self.ego_vehicle.get_transform().get_forward_vector()
-            self.ego_vehicle.set_target_velocity(carla.Vector3D(
-                float(forward.x * self.ego_speed_ms),
-                float(forward.y * self.ego_speed_ms),
-                0.0))
+    def _spawn_ego(self, spawn_index=None):
+        if spawn_index is not None:
+            raise ValueError('Shared layout uses an explicit road waypoint, not spawn_index')
+        tf = spawn_transform(self.world.get_map())
+        bp = self.world.get_blueprint_library().find(EGO_VEHICLE_BLUEPRINT)
+        self.ego_vehicle = self.world.try_spawn_actor(bp, tf)
+        if self.ego_vehicle is None:
+            raise RuntimeError('Shared scenario spawn occupied; refusing a different location')
+        f = tf.get_forward_vector()
+        self.ego_vehicle.set_target_velocity(carla.Vector3D(
+            f.x * self.ego_speed_ms, f.y * self.ego_speed_ms, 0.0))
+
+    def _init_crossing(self, center, right, half_width):
+        self._cross_center = center
+        self._cross_right = right
+        self._start_y = half_width
+        self._lane_y = 0.0
+        self._target_y = -half_width
+
+    def _ped_lateral(self):
+        loc = self._ped.get_location()
+        return ((loc.x-self._cross_center.x)*self._cross_right.x
+                + (loc.y-self._cross_center.y)*self._cross_right.y)
 
     def _spawn_adv_in_front(self, distance_m, speed_ms=None):
         """在自车前方生成对抗车辆（多层回退保证成功）"""

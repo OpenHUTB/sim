@@ -1,0 +1,25 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 虚拟环境（按 README 在仓库根或 urlab/ 下创建的 .venv）
+.venv/
+venv/
+
+# 测试与工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / 编辑器
+.idea/
+.vscode/
+
+# 系统垃圾文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 注意：src/pd_demo_log.csv 与 src/pd_demo.png 是第一次提交的实测样例数据，
+# 有意保留在版本库中，不要加入忽略列表。

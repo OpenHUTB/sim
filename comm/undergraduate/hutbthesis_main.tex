@@ -17,6 +17,8 @@
 }{}
 \graphicspath{{images/}}
 \renewcommand{\bibname}{参考文献}
+% 参考文献由 BibTeX 自动编号：gbt7714 宏包负责 GB/T 7714-2015 顺序编码制（上标引用）
+\usepackage[super]{gbt7714}
 \renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}
 \lstset{
   language=Python,
@@ -69,7 +71,12 @@
 \include{content/chapter5}
 \include{content/chapter6}
 \include{content/chapter7}
-\include{content/references}
+% 参考文献：GB/T 7714-2015 顺序编码制，由 BibTeX 自动编号
+% 源文件 content/reference.bib；正文 \cite{键名}，序号按首次引用自动生成
+\cleardoublepage
+\sloppy
+\addcontentsline{toc}{chapter}{参考文献}
+\bibliography{content/reference}
 \include{content/acknowledgements}
 
 % 如无附录，可以注释以下两行；保留入口便于后续扩展。
